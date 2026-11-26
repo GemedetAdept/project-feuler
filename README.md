@@ -1,2 +1,3 @@
-# proj-euler-fortran-scripts
+# Project Feuler
 Fortran programs to solve Project Euler problems
+
