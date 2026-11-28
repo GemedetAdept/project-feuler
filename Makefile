@@ -1,6 +1,7 @@
 build := gfortran
 filename := proj_feuler
-src := $(filename).f90
+src := $(filename).f90\
+		mod_solve.f90
 debug_flags := -Og\
 			-Wall\
 			-Wextra\
