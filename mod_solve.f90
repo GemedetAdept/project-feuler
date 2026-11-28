@@ -1,8 +1,8 @@
 MODULE solve
     IMPLICIT NONE
-    PUBLIC :: solve_0001
+    PUBLIC :: solve_0001, solve_0002
 CONTAINS
-    ! Problem 1: Multiples of 3 or 5
+    ! Problem #0001: Multiples of 3 or 5
     SUBROUTINE solve_0001()
         IMPLICIT NONE
         INTEGER :: i
@@ -15,7 +15,31 @@ CONTAINS
             END IF
         END DO
 
-        WRITE(*,"(A30)") "Problem 1: Multiples of 3 or 5"
+        WRITE(*,"(A34)") "Problem #0001: Multiples of 3 or 5"
         WRITE(*,"(A11,I0,/)") "Solution = ", sum
-    END SUBROUTINE solve_0001 
+    END SUBROUTINE solve_0001
+
+    ! Problem #0002: Even Fibonacci Numbers
+    ! https://www.mycompiler.io/view/C0m6cdd9JbY
+    SUBROUTINE solve_0002()
+        IMPLICIT NONE
+        INTEGER :: n
+        INTEGER :: a=0, a1=1, a2=1
+        INTEGER :: sum=0
+
+
+        n = 4000000
+        DO WHILE (a .LE. n)
+            a1=a2
+            a2=a
+            a=a1+a2
+
+            IF (MOD(a,2) .EQ. 0) THEN
+                sum = sum + a
+            END IF
+        END DO
+
+        WRITE(*,"(A37)") "Problem #0002: Even Fibonacci Numbers"
+        WRITE(*,"(A11, I0)") "Solution = ", sum
+    END SUBROUTINE solve_0002
 END MODULE solve

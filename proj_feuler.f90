@@ -10,6 +10,9 @@ PROGRAM proj_feuler
     USE solve
     IMPLICIT NONE
 
+
     WRITE(*,"(/,A26,/)") "Project Feuler - 0001/1020"
-    CALL solve_0001();
+    CALL solve_0001()
+
+    CALL solve_0002()
 END PROGRAM proj_feuler
