@@ -1,5 +1,5 @@
 ! ┌────────────────────────────────────────┐ ┌──────────────────────┐
-! │Project Feuler - github.com/GemedetAdept│ │Solved:     0001/1020 │
+! │Project Feuler - github.com/GemedetAdept│ │Solved:     0002/1020 │
 ! ├────────────────────────────────────────┤ │Last Solve: 2026-11-27│
 ! │Fortran 90 programs written to solve    │ ╘══════════════════════╛
 ! │the problems on Project Euler, found    │                         
