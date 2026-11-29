@@ -9,10 +9,16 @@
 PROGRAM proj_feuler
     USE solve
     USE math_utils
+    USE array_utils
     IMPLICIT NONE
+    INTEGER :: n, i
+    INTEGER, ALLOCATABLE :: factors(:)
 
     WRITE(*,"(/,A26,/)") "Project Feuler - 0002/1020"
     CALL solve_0001()
     CALL solve_0002()
     
+    n = 127
+    factors = get_prime_factors(n)
+    WRITE(*,*) (factors(i), i=1,SIZE(factors))
 END PROGRAM proj_feuler
