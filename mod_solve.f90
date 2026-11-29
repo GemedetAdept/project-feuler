@@ -1,6 +1,6 @@
 MODULE solve
     IMPLICIT NONE
-    PUBLIC :: solve_0001, solve_0002
+    PUBLIC :: solve_0001, solve_0002, solve_0003
 CONTAINS
     ! Problem #0001: Multiples of 3 or 5
     SUBROUTINE solve_0001()
@@ -20,6 +20,7 @@ CONTAINS
     END SUBROUTINE solve_0001
 
     ! Problem #0002: Even Fibonacci Numbers
+    ! Code for generating Fibonacci sequence from here: 
     ! https://www.mycompiler.io/view/C0m6cdd9JbY
     SUBROUTINE solve_0002()
         IMPLICIT NONE
@@ -42,4 +43,10 @@ CONTAINS
         WRITE(*,"(A37)") "Problem #0002: Even Fibonacci Numbers"
         WRITE(*,"(A11, I0)") "Solution = ", sum
     END SUBROUTINE solve_0002
+
+    ! Problem #0003: Largest Prime Factor
+    SUBROUTINE solve_0003()
+        IMPLICIT NONE
+        
+    END SUBROUTINE solve_0003
 END MODULE solve
