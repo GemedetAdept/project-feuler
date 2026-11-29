@@ -6,7 +6,7 @@ CONTAINS
     ! Problem #0001: Multiples of 3 or 5
     ! |> Find the sum of all the multiples of 3 or 5 below 1000
     SUBROUTINE solve_0001()
-        IMPLICIT NONE
+    IMPLICIT NONE
         INTEGER :: i
         INTEGER :: max = 1000
         INTEGER :: sum = 0
@@ -25,7 +25,7 @@ CONTAINS
     ! |> By considering the terms in the Fibonacci sequence whose values do not exceed four million, find the sum of the even-valued terms.
 
     SUBROUTINE solve_0002()
-        IMPLICIT NONE
+    IMPLICIT NONE
         INTEGER :: n
         INTEGER :: a=0, a1=1, a2=1
         INTEGER :: sum=0
@@ -52,7 +52,7 @@ CONTAINS
     ! |> What is the largest prime factor of the number 600851475143
     ! Notes: I'm glad to have the prime functions now, but man was I overcomplicating this one by trying to check for primes first
     SUBROUTINE solve_0003()
-        IMPLICIT NONE
+    IMPLICIT NONE
         INTEGER, PARAMETER :: I32 = selected_int_kind(32)
         INTEGER(KIND=I32) :: n = 600851475143_i32
         INTEGER(KIND=I32) :: i = 1_i32
@@ -73,7 +73,7 @@ CONTAINS
     ! Problem #0004: Largest Palindrome Product
     ! |> Find the largest palindrome made from the product of two 3-digit numbers
     SUBROUTINE solve_0004()
-        IMPLICIT NONE
-            
+    IMPLICIT NONE
+        
     END SUBROUTINE solve_0004
 END MODULE solve

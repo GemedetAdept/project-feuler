@@ -3,6 +3,7 @@ MODULE math_utils
     IMPLICIT NONE
 CONTAINS
     FUNCTION is_prime(n) RESULT(out)
+    IMPLICIT NONE
         INTEGER :: n
         LOGICAL :: out
         INTEGER :: i
@@ -20,6 +21,7 @@ CONTAINS
         RETURN
     END FUNCTION is_prime
     FUNCTION is_prime_i32(n) RESULT(out)
+    IMPLICIT NONE
         INTEGER, PARAMETER :: I32 = selected_int_kind(32)
         INTEGER(KIND=I32) :: n
         LOGICAL(KIND=I32) :: out
@@ -39,6 +41,7 @@ CONTAINS
     END FUNCTION is_prime_i32
 
     FUNCTION get_prime_factors(n) RESULT(out)
+    IMPLICIT NONE
         INTEGER :: n
         INTEGER, ALLOCATABLE :: out(:)
         INTEGER :: k, max, val
@@ -76,6 +79,7 @@ CONTAINS
     END FUNCTION get_prime_factors
 
     FUNCTION get_prime_factors_i32(n) RESULT(out)
+    IMPLICIT NONE
         INTEGER, PARAMETER :: I32 = selected_int_kind(32)
         INTEGER(KIND=I32) :: n
         INTEGER(KIND=I32), ALLOCATABLE :: out(:)
