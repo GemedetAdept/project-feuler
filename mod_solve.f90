@@ -1,6 +1,5 @@
 MODULE solve
     IMPLICIT NONE
-    PUBLIC :: solve_0001, solve_0002, solve_0003
 CONTAINS
     ! Problem #0001: Multiples of 3 or 5
     SUBROUTINE solve_0001()

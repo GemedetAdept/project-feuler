@@ -1,6 +1,5 @@
 MODULE math_utils
     IMPLICIT NONE
-    ! PUBLIC ::
 CONTAINS
     FUNCTION is_prime(n) RESULT(out)
         INTEGER :: n
