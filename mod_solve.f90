@@ -4,6 +4,7 @@ MODULE solve
     IMPLICIT NONE
 CONTAINS
     ! Problem #0001: Multiples of 3 or 5
+    ! |> Find the sum of all the multiples of 3 or 5 below 1000
     SUBROUTINE solve_0001()
         IMPLICIT NONE
         INTEGER :: i
@@ -21,8 +22,8 @@ CONTAINS
     END SUBROUTINE solve_0001
 
     ! Problem #0002: Even Fibonacci Numbers
-    ! Code for generating Fibonacci sequence from here: 
-    ! https://www.mycompiler.io/view/C0m6cdd9JbY
+    ! |> By considering the terms in the Fibonacci sequence whose values do not exceed four million, find the sum of the even-valued terms.
+
     SUBROUTINE solve_0002()
         IMPLICIT NONE
         INTEGER :: n
@@ -30,6 +31,8 @@ CONTAINS
         INTEGER :: sum=0
 
 
+        ! Code for generating Fibonacci sequence from here: 
+        ! https://www.mycompiler.io/view/C0m6cdd9JbY
         n = 4000000
         DO WHILE (a .LE. n)
             a1=a2
@@ -46,6 +49,7 @@ CONTAINS
     END SUBROUTINE solve_0002
 
     ! Problem #0003: Largest Prime Factor
+    ! |> What is the largest prime factor of the number 600851475143
     ! Notes: I'm glad to have the prime functions now, but man was I overcomplicating this one by trying to check for primes first
     SUBROUTINE solve_0003()
         IMPLICIT NONE
@@ -65,4 +69,11 @@ CONTAINS
         WRITE(*,"(A37)") "Problem #0003: Largest Prime Factor"
         WRITE(*,"(A11, I0,/)") "Solution = ", out
     END SUBROUTINE solve_0003
+
+    ! Problem #0004: Largest Palindrome Product
+    ! |> Find the largest palindrome made from the product of two 3-digit numbers
+    SUBROUTINE solve_0004()
+        IMPLICIT NONE
+            
+    END SUBROUTINE solve_0004
 END MODULE solve
