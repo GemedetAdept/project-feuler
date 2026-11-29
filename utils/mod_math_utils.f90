@@ -79,7 +79,7 @@ CONTAINS
         INTEGER, PARAMETER :: I32 = selected_int_kind(32)
         INTEGER(KIND=I32) :: n
         INTEGER(KIND=I32), ALLOCATABLE :: out(:)
-        INTEGER(KIND=I32) :: k, max, val
+        INTEGER(KIND=I32) :: k, val
 
         ALLOCATE(out(1))
         out(1) = 0_i32
