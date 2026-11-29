@@ -1,7 +1,15 @@
 MODULE array_utils
     IMPLICIT NONE
+    PUBLIC :: arr_append, arr_trim_lead
+
+    INTERFACE arr_append
+        MODULE PROCEDURE :: arr_append_i, arr_append_i32
+    END INTERFACE
+    INTERFACE arr_trim_lead
+        MODULE PROCEDURE :: arr_trim_lead_i, arr_trim_lead_i32
+    END INTERFACE
 CONTAINS
-    SUBROUTINE arr_append(arr, n)
+    SUBROUTINE arr_append_i(arr, n)
         INTEGER, ALLOCATABLE :: arr(:)
         INTEGER, ALLOCATABLE :: tmp(:)
         INTEGER :: n
@@ -14,9 +22,24 @@ CONTAINS
         ALLOCATE(arr(SIZE(tmp)))
         arr(:) = tmp(:)
         DEALLOCATE(tmp)
-    END SUBROUTINE arr_append
+    END SUBROUTINE arr_append_i
+    SUBROUTINE arr_append_i32(arr, n)
+        INTEGER, PARAMETER :: I32 = selected_int_kind(32)
+        INTEGER(KIND=I32), ALLOCATABLE :: arr(:)
+        INTEGER(KIND=I32), ALLOCATABLE :: tmp(:)
+        INTEGER(KIND=I32) :: n
 
-    SUBROUTINE arr_trim_lead(arr, n)
+        ALLOCATE(tmp(SIZE(arr)+1))
+        tmp(:-1) = arr(:)
+        tmp(SIZE(tmp)) = n
+        DEALLOCATE(arr)
+
+        ALLOCATE(arr(SIZE(tmp)))
+        arr(:) = tmp(:)
+        DEALLOCATE(tmp)
+    END SUBROUTINE arr_append_i32
+
+    SUBROUTINE arr_trim_lead_i(arr, n)
         INTEGER, ALLOCATABLE :: arr(:)
         INTEGER, ALLOCATABLE :: tmp(:)
         INTEGER :: n
@@ -30,5 +53,22 @@ CONTAINS
         DEALLOCATE(tmp)
 
         RETURN
-    END SUBROUTINE arr_trim_lead
+    END SUBROUTINE arr_trim_lead_i
+
+    SUBROUTINE arr_trim_lead_i32(arr, n)
+        INTEGER, PARAMETER :: I32 = selected_int_kind(32)
+        INTEGER(KIND=I32), ALLOCATABLE :: arr(:)
+        INTEGER(KIND=I32), ALLOCATABLE :: tmp(:)
+        INTEGER(KIND=I32) :: n
+        
+        ALLOCATE(tmp(SIZE(arr-n)))
+        tmp = arr(n+1:)
+        DEALLOCATE(arr)
+
+        ALLOCATE(arr(SIZE(tmp)))
+        arr(:) = tmp(:)
+        DEALLOCATE(tmp)
+
+        RETURN
+    END SUBROUTINE arr_trim_lead_i32
 END MODULE array_utils

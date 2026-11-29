@@ -20,5 +20,5 @@ PROGRAM proj_feuler
     
     n = 127
     factors = get_prime_factors(n)
-    WRITE(*,*) (factors(i), i=1,SIZE(factors))
+    WRITE(*,"(I0)") (factors(i), i=1,SIZE(factors))
 END PROGRAM proj_feuler

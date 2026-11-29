@@ -46,6 +46,9 @@ CONTAINS
     ! Problem #0003: Largest Prime Factor
     SUBROUTINE solve_0003()
         IMPLICIT NONE
-        
+        INTEGER, PARAMETER :: I32 = selected_int_kind(32)
+        INTEGER(KIND=I32) :: n = 600851475143_i32
+        INTEGER, ALLOCATABLE :: prime_factors(:)
+
     END SUBROUTINE solve_0003
 END MODULE solve
