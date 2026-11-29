@@ -1,15 +1,8 @@
 MODULE math_utils
     USE array_utils
     IMPLICIT NONE
-
-    INTERFACE get_prime_factors
-        MODULE PROCEDURE :: get_prime_factors_i, get_prime_factors_i32
-    END INTERFACE
-    INTERFACE is_prime
-        MODULE PROCEDURE :: is_prime_i, is_prime_i32
-    END INTERFACE
 CONTAINS
-    FUNCTION is_prime_i(n) RESULT(out)
+    FUNCTION is_prime(n) RESULT(out)
         INTEGER :: n
         LOGICAL :: out
         INTEGER :: i
@@ -25,7 +18,7 @@ CONTAINS
 
         out = .TRUE.
         RETURN
-    END FUNCTION is_prime_i
+    END FUNCTION is_prime
     FUNCTION is_prime_i32(n) RESULT(out)
         INTEGER, PARAMETER :: I32 = selected_int_kind(32)
         INTEGER(KIND=I32) :: n
@@ -45,7 +38,7 @@ CONTAINS
         RETURN
     END FUNCTION is_prime_i32
 
-    FUNCTION get_prime_factors_i(n) RESULT(out)
+    FUNCTION get_prime_factors(n) RESULT(out)
         INTEGER :: n
         INTEGER, ALLOCATABLE :: out(:)
         INTEGER :: k, max, val
@@ -65,20 +58,22 @@ CONTAINS
         k=1
         max = NINT(REAL(n)/6)
         DO WHILE (k .LE. max)
-            IF (is_prime((6*k)+1) .OR. is_prime((6*k)-1)) THEN
-                val = (6*k)-1
-                IF (MOD(n,val) .EQ. 0) CALL arr_append(out, val)
+            val = (6*k)-1
+            IF (is_prime(val)) THEN
+                IF (MOD(n,val) .EQ. 0) CALL arr_append_i(out, val)
+            END IF
 
-                val = (6*k)+1
-                IF (MOD(n,val) .EQ. 0) CALL arr_append(out, val)
+            val = (6*k)+1
+            IF (is_prime(val)) THEN
+                IF (MOD(n,val) .EQ. 0) CALL arr_append_i(out, val)
             END IF
 
             k = k+1
         END DO
 
-        CALL arr_trim_lead(out, 1)
+        CALL arr_trim_lead_i(out, 1)
         RETURN 
-    END FUNCTION get_prime_factors_i
+    END FUNCTION get_prime_factors
 
     FUNCTION get_prime_factors_i32(n) RESULT(out)
         INTEGER, PARAMETER :: I32 = selected_int_kind(32)
@@ -98,15 +93,19 @@ CONTAINS
             RETURN
         END IF
 
-        k=1
-        max = NINT(REAL(n)/6)
-        DO WHILE (k .LE. max)
-            IF (is_prime((6*k)+1) .OR. is_prime((6*k)-1)) THEN
-                val = (6*k)-1
-                IF (MOD(n,val) .EQ. 0) CALL arr_append_i32(out, val)
+        DO WHILE (k .LE. n/6)
+            IF (MOD(k,2) .EQ. 0) CONTINUE
 
-                val = (6*k)+1
-                IF (MOD(n,val) .EQ. 0) CALL arr_append_i32(out, val)
+            val = (6*k)-1
+            IF (is_prime_i32(val) .AND. MOD(n,val) .EQ. 0) THEN
+                CALL arr_append_i32(out, val)
+                WRITE(*,"(A14, I0)") "Prime factor: ", val
+            END IF
+
+            val = (6*k)+1
+            IF (is_prime_i32(val) .AND. MOD(n,val) .EQ. 0) THEN
+                CALL arr_append_i32(out, val)
+                WRITE(*,"(A14, I0)") "Prime factor: ", val
             END IF
 
             k = k+1

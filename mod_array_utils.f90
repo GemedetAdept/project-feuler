@@ -1,13 +1,5 @@
 MODULE array_utils
     IMPLICIT NONE
-    PUBLIC :: arr_append, arr_trim_lead
-
-    INTERFACE arr_append
-        MODULE PROCEDURE :: arr_append_i, arr_append_i32
-    END INTERFACE
-    INTERFACE arr_trim_lead
-        MODULE PROCEDURE :: arr_trim_lead_i, arr_trim_lead_i32
-    END INTERFACE
 CONTAINS
     SUBROUTINE arr_append_i(arr, n)
         INTEGER, ALLOCATABLE :: arr(:)

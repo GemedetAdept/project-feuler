@@ -6,7 +6,7 @@ Fortran 90 programs to solve Project Euler problems
 |:-:|-------|:-------:|:--------------|
 | 0001 | Multiples of 3 or 5 | / | 2026-11-27 |
 | 0002 | Even Fibonacci Numbers | / | 2026-11-27 |
-| 0003 | Largest Prime Factor | / | / |
+| 0003 | Largest Prime Factor | / | 2026-11-29 |
 | 0004 | Largest Palindrome Product | / | / |
 | 0005 | Smallest Multiple | / | / |
 | 0006 | Sum Square Difference | / | / |

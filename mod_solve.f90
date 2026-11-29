@@ -1,4 +1,6 @@
 MODULE solve
+    USE math_utils
+    USE array_utils
     IMPLICIT NONE
 CONTAINS
     ! Problem #0001: Multiples of 3 or 5
@@ -40,15 +42,27 @@ CONTAINS
         END DO
 
         WRITE(*,"(A37)") "Problem #0002: Even Fibonacci Numbers"
-        WRITE(*,"(A11, I0)") "Solution = ", sum
+        WRITE(*,"(A11, I0,/)") "Solution = ", sum
     END SUBROUTINE solve_0002
 
     ! Problem #0003: Largest Prime Factor
+    ! Notes: I'm glad to have the prime functions now, but man was I overcomplicating this one by trying to check for primes first
     SUBROUTINE solve_0003()
         IMPLICIT NONE
         INTEGER, PARAMETER :: I32 = selected_int_kind(32)
         INTEGER(KIND=I32) :: n = 600851475143_i32
-        INTEGER, ALLOCATABLE :: prime_factors(:)
+        INTEGER(KIND=I32) :: i = 1_i32
+        INTEGER(KIND=I32) :: out = 0_i32
+        
+        DO WHILE (i*i .LE. n)
+            IF (MOD(n, i) .EQ. 0 .AND. is_prime_i32(i)) THEN
+                IF (i > out) out = i
+            END IF
 
+            i = i+1
+        END DO
+
+        WRITE(*,"(A37)") "Problem #0003: Largest Prime Factor"
+        WRITE(*,"(A11, I0,/)") "Solution = ", out
     END SUBROUTINE solve_0003
 END MODULE solve
