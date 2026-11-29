@@ -74,6 +74,7 @@ CONTAINS
     ! |> Find the largest palindrome made from the product of two 3-digit numbers
     SUBROUTINE solve_0004()
     IMPLICIT NONE
+        INTEGER :: max = 999
         
     END SUBROUTINE solve_0004
 END MODULE solve

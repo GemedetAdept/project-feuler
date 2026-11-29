@@ -10,20 +10,14 @@ PROGRAM proj_feuler
     USE solve
     USE math_utils
     USE array_utils
+    USE string_utils
     IMPLICIT NONE
-    INTEGER :: n
-    CHARACTER(LEN=:), ALLOCATABLE :: n_char
+    INTEGER, PARAMETER :: I32 = selected_int_kind(32)
+    INTEGER(KIND=I32) :: n_i32
 
     WRITE(*,"(/,A26,/)") "Project Feuler - 0003/1020"
     CALL solve_0001()
     CALL solve_0002()
     CALL solve_0003()
 
-    ALLOCATE(CHARACTER(LEN=5) :: n_char)
-
-    n = 69420
-    n_char = CHAR(n)
-    WRITE(*,*) CHAR(n)
-
-    WRITE(*,"(A5, A5, I0, A7)") n_char, " has ", LEN(n_char), " digits"
 END PROGRAM proj_feuler
