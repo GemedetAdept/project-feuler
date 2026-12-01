@@ -1,6 +1,7 @@
 MODULE solve
     USE math_utils
     USE string_utils
+    USE time_utils
     IMPLICIT NONE
 CONTAINS
     ! Problem #0001: Multiples of 3 or 5
@@ -11,14 +12,18 @@ CONTAINS
         INTEGER :: max = 1000
         INTEGER :: sum = 0
 
+    INTEGER, DIMENSION(8) :: clock
+    CALL DATE_AND_TIME(VALUES=clock)
+
         DO i=1, max-1
             IF (MOD(i,3) .EQ. 0 .OR. MOD(i,5) .EQ. 0) THEN
                 sum = sum + i
             END IF
         END DO
 
-        WRITE(*,"(A34)") "Problem #0001: Multiples of 3 or 5"
-        WRITE(*,"(A11,I0,/)") "Solution = ", sum
+        WRITE(*,"(A35)") "|Problem #0001: Multiples of 3 or 5"
+        WRITE(*,"(A4, A11, I0)") "", "Solution = ", sum
+        CALL print_elapsed(clock)
     END SUBROUTINE solve_0001
 
     ! Problem #0002: Even Fibonacci Numbers
@@ -30,6 +35,8 @@ CONTAINS
         INTEGER :: a=0, a1=1, a2=1
         INTEGER :: sum=0
 
+    INTEGER, DIMENSION(8) :: clock
+    CALL DATE_AND_TIME(VALUES=clock)
 
         ! Code for generating Fibonacci sequence from here: 
         ! https://www.mycompiler.io/view/C0m6cdd9JbY
@@ -44,8 +51,9 @@ CONTAINS
             END IF
         END DO
 
-        WRITE(*,"(A37)") "Problem #0002: Even Fibonacci Numbers"
-        WRITE(*,"(A11, I0,/)") "Solution = ", sum
+        WRITE(*,"(A38)") "|Problem #0002: Even Fibonacci Numbers"
+        WRITE(*,"(A4, A11, I0)") "", "Solution = ", sum
+        CALL print_elapsed(clock)
     END SUBROUTINE solve_0002
 
     ! Problem #0003: Largest Prime Factor
@@ -57,6 +65,9 @@ CONTAINS
         INTEGER(KIND=I32) :: i = 1_i32
         INTEGER(KIND=I32) :: n = 600851475143_i32
         INTEGER(KIND=I32) :: out = 0_i32
+    
+    INTEGER, DIMENSION(8) :: clock
+    CALL DATE_AND_TIME(VALUES=clock)
         
         DO WHILE (i*i .LE. n)
             IF (MOD(n, i) .EQ. 0 .AND. is_prime_i32(i)) THEN
@@ -66,8 +77,9 @@ CONTAINS
             i = i+1
         END DO
 
-        WRITE(*,"(A35)") "Problem #0003: Largest Prime Factor"
-        WRITE(*,"(A11, I0,/)") "Solution = ", out
+        WRITE(*,"(A36)") "|Problem #0003: Largest Prime Factor"
+        WRITE(*,"(A4, A11, I0)") "", "Solution = ", out
+        CALL print_elapsed(clock)
     END SUBROUTINE solve_0003
 
     ! Problem #0004: Largest Palindrome Product
@@ -80,6 +92,9 @@ CONTAINS
         INTEGER :: digits_n2, min_n2, max_n2
         INTEGER, ALLOCATABLE :: products(:)
         INTEGER :: out
+
+    INTEGER, DIMENSION(8) :: clock
+    CALL DATE_AND_TIME(VALUES=clock)
 
         digits_n1 = 3
         digits_n2 = 3
@@ -105,7 +120,8 @@ CONTAINS
 
         out = MAXVAL(products)
         
-        WRITE(*,"(A41)") "Problem #0004: Largest Palindrome Product"
-        WRITE(*,"(A11, I0,/)") "Solution = ", out
+        WRITE(*,"(A42)") "|Problem #0004: Largest Palindrome Product"
+        WRITE(*,"(A4, A11, I0)") "", "Solution = ", out
+        CALL print_elapsed(clock)
     END SUBROUTINE solve_0004
 END MODULE solve
