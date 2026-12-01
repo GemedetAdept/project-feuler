@@ -10,22 +10,25 @@ CONTAINS
         INTEGER :: i=1, j=1
 
         OPEN(NEWUNIT=io, FILE=filename, STATUS="new", ACTION="write")
-            DO WHILE (i .LE. SIZE(arr,1))
-                DO WHILE (j .LE. SIZE(arr,2))
-                    arr(i,j) = i*j
 
-                    IF (j .EQ. SIZE(arr,2)) THEN
-                        WRITE(io, FMT='(I0.3, A1)', ADVANCE="yes") (i*j), " "
-                    ELSE
-                        WRITE(io, FMT='(I0.3, A1)', ADVANCE="no") (i*j), " "
-                    END IF
+        DO WHILE (i .LE. SIZE(arr,1))
 
-                    j = j+1
-                END DO
+            j = 1
+            DO WHILE (j .LE. SIZE(arr,2))
+                arr(i,j) = i*j
 
-                j = 1
-                i = i+1
+                IF (j .EQ. SIZE(arr,2)) THEN
+                    WRITE(io, FMT='(I0.3, A1)', ADVANCE="yes") (i*j), " "
+                ELSE
+                    WRITE(io, FMT='(I0.3, A1)', ADVANCE="no") (i*j), " "
+                END IF
+
+                j = j+1
             END DO
+
+            i = i+1
+        END DO
+
         CLOSE(io)
     END SUBROUTINE arr2d_to_file_i
 END MODULE io_utils

@@ -1,6 +1,11 @@
 MODULE math_utils
     USE array_utils
     IMPLICIT NONE
+    
+    INTERFACE get_nth_digit
+        PROCEDURE get_nth_digit_i
+    END INTERFACE
+
 CONTAINS
     FUNCTION is_prime(n) RESULT(out)
     IMPLICIT NONE

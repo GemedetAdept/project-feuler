@@ -53,9 +53,9 @@ CONTAINS
     ! Notes: I'm glad to have the prime functions now, but man was I overcomplicating this one by trying to check for primes first
     SUBROUTINE solve_0003()
     IMPLICIT NONE
-        INTEGER, PARAMETER :: I32 = selected_int_kind(32)
-        INTEGER(KIND=I32) :: n = 600851475143_i32
+    INTEGER, PARAMETER :: I32 = selected_int_kind(32)
         INTEGER(KIND=I32) :: i = 1_i32
+        INTEGER(KIND=I32) :: n = 600851475143_i32
         INTEGER(KIND=I32) :: out = 0_i32
         
         DO WHILE (i*i .LE. n)
@@ -66,17 +66,49 @@ CONTAINS
             i = i+1
         END DO
 
-        WRITE(*,"(A37)") "Problem #0003: Largest Prime Factor"
+        WRITE(*,"(A35)") "Problem #0003: Largest Prime Factor"
         WRITE(*,"(A11, I0,/)") "Solution = ", out
     END SUBROUTINE solve_0003
 
     ! Problem #0004: Largest Palindrome Product
     ! |> Find the largest palindrome made from the product of two 3-digit numbers
+    !    Generalized to find the largest palindromic product of n1- and n2- digit numbers
     SUBROUTINE solve_0004()
     IMPLICIT NONE
-        INTEGER, ALLOCATABLE :: digits(:)
-        INTEGER :: min = 100
-        INTEGER :: max = 999
-                
+        INTEGER :: i, j, n1, n2
+        INTEGER, ALLOCATABLE :: products(:)
+        INTEGER :: digits_n1, min_n1, max_n1
+        INTEGER :: digits_n2, min_n2, max_n2
+        INTEGER :: out
+
+        digits_n1 = 3
+        digits_n2 = 3
+
+        min_n1 = 10**(digits_n1-1)
+        max_n1 = 10**(digits_n1)-1
+        min_n2 = 10**(digits_n2-1)
+        max_n2 = 10**(digits_n2)-1
+
+        j=0
+        out = 0
+        ALLOCATE(products(0))
+        DO i=0, (max_n1-min_n1)-1
+            IF (j .GE. (max_n2-min_n2)) EXIT
+
+            n1 = max_n1 - i
+            DO n2 = max_n2, (max_n2 - j), -1
+                IF (is_palindromic_i((n1*n2))) THEN
+                    WRITE(*,FMT="(I0.6, A1)", ADVANCE="no") (n1*n2), " " 
+                    CALL arr_append_i(products, (n1*n2))
+                END IF
+            END DO
+
+            j = j+1
+            WRITE(*,FMT="(A)", ADVANCE="yes")
+        END DO
+
+        WRITE(*,"(A41)") "Problem #0004: Largest Palindrome Product"
+        WRITE(*,*) products(:)
+        ! WRITE(*,"(A11, I0,/)") "Solution = ", out
     END SUBROUTINE solve_0004
 END MODULE solve

@@ -1,8 +1,11 @@
 MODULE string_utils
+    USE math_utils
     IMPLICIT NONE
+
     INTERFACE int_len
         PROCEDURE int_len_i, int_len_i32
     END INTERFACE
+
 CONTAINS
     FUNCTION int_len_i(n_i) RESULT(out)
     IMPLICIT NONE
@@ -53,4 +56,30 @@ CONTAINS
 
         RETURN
     END FUNCTION str_to_arr
+
+    FUNCTION is_palindromic_i(n) RESULT(out)
+    IMPLICIT NONE
+    INTEGER :: i, j
+        INTEGER :: n
+        LOGICAL :: out
+        INTEGER :: n_len, n_mid
+
+        out = .FALSE.
+        n_len = int_len(n)
+        n_mid = INT(n_len/2)
+        
+        j = n_len
+        DO i=1, n_mid
+            IF (get_nth_digit_i(n, i) .EQ. get_nth_digit_i(n, j)) THEN
+                out = .TRUE.
+            ELSE
+                out = .FALSE.
+                RETURN
+            END IF
+
+            j = j-1
+        END DO
+
+        RETURN
+    END FUNCTION is_palindromic_i
 END MODULE string_utils
