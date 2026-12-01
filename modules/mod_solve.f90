@@ -74,14 +74,9 @@ CONTAINS
     ! |> Find the largest palindrome made from the product of two 3-digit numbers
     SUBROUTINE solve_0004()
     IMPLICIT NONE
-        CHARACTER(LEN=:), ALLOCATABLE :: product
+        INTEGER, ALLOCATABLE :: digits(:)
+        INTEGER :: min = 100
         INTEGER :: max = 999
-        INTEGER :: digit_max, digit_min
-
-        digit_max = int_len((max * max))
-        digit_min = digit_max-1
-        ALLOCATE(CHARACTER(LEN=digit_max) :: product)
-
-        
+                
     END SUBROUTINE solve_0004
 END MODULE solve

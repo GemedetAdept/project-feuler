@@ -1,10 +1,7 @@
 build := gfortran
 filename := proj_feuler
-src := ../$(filename).f90\
-		../mod_solve.f90\
-		../utils/mod_math_utils.f90\
-		../utils/mod_array_utils.f90\
-		../utils/mod_string_utils.f90
+modules := $(wildcard ../modules/*.f90)
+src := ../$(filename).f90
 debug_flags := -Og\
 			-Wall\
 			-Wextra\
@@ -20,9 +17,9 @@ prod_flags := -O3\
 			-o
 
 prod:
-	$(build) $(prod_flags) $(filename) ${src}
 	cls
-	./$(filename)
+	@$(build) $(prod_flags) $(filename) $(src) $(modules)
+	@./$(filename)
 
 debug:
 	$(build) $(debug_flags) $(filename) ${src}

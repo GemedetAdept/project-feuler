@@ -125,6 +125,8 @@ CONTAINS
         INTEGER :: n
         INTEGER :: out
 
+        ! TODO : out of bounds check
+
         out = INT(MOD(x, 10**n) / 10**(n-1))
         RETURN
     END FUNCTION get_nth_digit_i
