@@ -76,9 +76,9 @@ CONTAINS
     SUBROUTINE solve_0004()
     IMPLICIT NONE
         INTEGER :: i, j, n1, n2
-        INTEGER, ALLOCATABLE :: products(:)
         INTEGER :: digits_n1, min_n1, max_n1
         INTEGER :: digits_n2, min_n2, max_n2
+        INTEGER, ALLOCATABLE :: products(:)
         INTEGER :: out
 
         digits_n1 = 3
@@ -93,22 +93,19 @@ CONTAINS
         out = 0
         ALLOCATE(products(0))
         DO i=0, (max_n1-min_n1)-1
-            IF (j .GE. (max_n2-min_n2)) EXIT
-
             n1 = max_n1 - i
+            
             DO n2 = max_n2, (max_n2 - j), -1
-                IF (is_palindromic_i((n1*n2))) THEN
-                    WRITE(*,FMT="(I0.6, A1)", ADVANCE="no") (n1*n2), " " 
-                    CALL arr_append_i(products, (n1*n2))
-                END IF
+                IF (is_palindromic_i(n2*n1)) CALL arr_append_i(products, (n2*n1))
             END DO
-
+            
             j = j+1
-            WRITE(*,FMT="(A)", ADVANCE="yes")
+            IF (j .GE. (max_n2-min_n2)) EXIT
         END DO
 
+        out = MAXVAL(products)
+        
         WRITE(*,"(A41)") "Problem #0004: Largest Palindrome Product"
-        WRITE(*,*) products(:)
-        ! WRITE(*,"(A11, I0,/)") "Solution = ", out
+        WRITE(*,"(A11, I0,/)") "Solution = ", out
     END SUBROUTINE solve_0004
 END MODULE solve
