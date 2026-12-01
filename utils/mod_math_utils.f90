@@ -118,4 +118,14 @@ CONTAINS
         CALL arr_trim_lead_i32(out, 1_i32)
         RETURN 
     END FUNCTION get_prime_factors_i32
+
+    FUNCTION get_nth_digit_i(x, n) RESULT(out)
+    IMPLICIT NONE
+        INTEGER :: x
+        INTEGER :: n
+        INTEGER :: out
+
+        out = INT(MOD(x, 10**n) / 10**(n-1))
+        RETURN
+    END FUNCTION get_nth_digit_i
 END MODULE math_utils

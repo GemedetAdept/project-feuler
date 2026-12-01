@@ -12,12 +12,18 @@ PROGRAM proj_feuler
     USE array_utils
     USE string_utils
     IMPLICIT NONE
-    INTEGER, PARAMETER :: I32 = selected_int_kind(32)
-    INTEGER(KIND=I32) :: n_i32
 
     WRITE(*,"(/,A26,/)") "Project Feuler - 0003/1020"
     CALL solve_0001()
     CALL solve_0002()
     CALL solve_0003()
+    CALL solve_0004()
+
+    CALL dev()
+CONTAINS
+SUBROUTINE dev()
+IMPLICIT NONE
+
+END SUBROUTINE dev
 
 END PROGRAM proj_feuler
