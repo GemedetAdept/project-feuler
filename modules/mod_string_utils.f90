@@ -1,10 +1,16 @@
 MODULE string_utils
     USE math_utils
     IMPLICIT NONE
+    PUBLIC :: int_len, is_palindromic, &
+        arr_to_str, str_to_arr
 
     INTERFACE int_len
         PROCEDURE int_len_i, int_len_i32
     END INTERFACE
+
+    INTERFACE is_palindromic
+        PROCEDURE is_palindromic_i
+    END INTERFACE is_palindromic
 
 CONTAINS
     FUNCTION int_len_i(n_i) RESULT(out)
@@ -70,7 +76,7 @@ CONTAINS
         
         j = n_len
         DO i=1, n_mid
-            IF (get_nth_digit_i(n, i) .EQ. get_nth_digit_i(n, j)) THEN
+            IF (get_nth_digit(n, i) .EQ. get_nth_digit(n, j)) THEN
                 out = .TRUE.
             ELSE
                 out = .FALSE.

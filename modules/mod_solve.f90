@@ -3,6 +3,7 @@ MODULE solve
     USE string_utils
     USE time_utils
     IMPLICIT NONE
+
 CONTAINS
     ! Problem #0001: Multiples of 3 or 5
     ! |> Find the sum of all the multiples of 3 or 5 below 1000
@@ -70,7 +71,7 @@ CONTAINS
     CALL DATE_AND_TIME(VALUES=clock)
         
         DO WHILE (i*i .LE. n)
-            IF (MOD(n, i) .EQ. 0 .AND. is_prime_i32(i)) THEN
+            IF (MOD(n, i) .EQ. 0 .AND. is_prime(i)) THEN
                 IF (i > out) out = i
             END IF
 
@@ -111,7 +112,7 @@ CONTAINS
             n1 = max_n1 - i
             
             DO n2 = max_n2, (max_n2 - j), -1
-                IF (is_palindromic_i(n2*n1)) CALL arr_append_i(products, (n2*n1))
+                IF (is_palindromic(n2*n1)) CALL arr_append(products, (n2*n1))
             END DO
             
             j = j+1

@@ -1,6 +1,7 @@
 MODULE time_utils
-IMPLICIT NONE
+    IMPLICIT NONE
     PUBLIC :: print_elapsed
+
 CONTAINS
     SUBROUTINE print_elapsed(start)
     IMPLICIT NONE

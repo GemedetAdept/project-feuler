@@ -1,6 +1,11 @@
 MODULE io_utils
-IMPLICIT NONE
-    ! PUBLIC ::
+    IMPLICIT NONE
+    PUBLIC :: arr2d_to_file
+
+    INTERFACE arr2d_to_file
+        PROCEDURE :: arr2d_to_file_i
+    END INTERFACE
+
 CONTAINS
     SUBROUTINE arr2d_to_file_i(arr, filename)
     IMPLICIT NONE
@@ -10,7 +15,6 @@ CONTAINS
         INTEGER :: i=1, j=1
 
         OPEN(NEWUNIT=io, FILE=filename, STATUS="new", ACTION="write")
-
         DO WHILE (i .LE. SIZE(arr,1))
 
             j = 1

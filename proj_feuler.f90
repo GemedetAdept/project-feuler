@@ -26,10 +26,9 @@ PROGRAM proj_feuler
 
     ! CALL dev()
 CONTAINS
+    SUBROUTINE dev()
+    IMPLICIT NONE
 
-SUBROUTINE dev()
-IMPLICIT NONE
-
-END SUBROUTINE dev
+    END SUBROUTINE dev
     
 END PROGRAM proj_feuler
