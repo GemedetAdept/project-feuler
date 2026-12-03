@@ -24,11 +24,23 @@ PROGRAM proj_feuler
     CALL solve_0003()
     CALL solve_0004()
 
-    ! CALL dev()
+    CALL dev()
 CONTAINS
-    SUBROUTINE dev()
-    IMPLICIT NONE
+SUBROUTINE dev()
+IMPLICIT NONE
+    INTEGER, PARAMETER :: I32 = selected_int_kind(32)
+    INTEGER(KIND=I32) :: i, n
+    INTEGER(KIND=I32), ALLOCATABLE :: factors(:)
+    LOGICAL :: output
 
-    END SUBROUTINE dev
+    n = 2079
+    factors = fill_range(7, 16)
+
+    DO i=720720, 0, -1
+    output = check_has_factors(i, factors)
+
+    IF (output .EQV. .TRUE.) WRITE(*,*) i, output
+    END DO
+END SUBROUTINE dev
     
 END PROGRAM proj_feuler

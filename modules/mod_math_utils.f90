@@ -1,7 +1,7 @@
 MODULE math_utils
     USE array_utils
     IMPLICIT NONE
-    PUBLIC :: is_prime, get_prime_factors, get_nth_digit
+    PUBLIC :: is_prime, get_prime_factors, get_nth_digit, check_has_factors
 
     INTERFACE is_prime
         PROCEDURE is_prime_i, is_prime_i32
@@ -15,6 +15,9 @@ MODULE math_utils
         PROCEDURE get_nth_digit_i
     END INTERFACE get_nth_digit
 
+    INTERFACE check_has_factors
+        PROCEDURE check_has_factors_i, check_has_factors_i32
+    END INTERFACE check_has_factors
 CONTAINS
     FUNCTION is_prime_i(n) RESULT(out)
     IMPLICIT NONE
@@ -34,12 +37,13 @@ CONTAINS
         out = .TRUE.
         RETURN
     END FUNCTION is_prime_i
+
     FUNCTION is_prime_i32(n) RESULT(out)
     IMPLICIT NONE
         INTEGER, PARAMETER :: I32 = selected_int_kind(32)
+        INTEGER(KIND=I32) :: i
         INTEGER(KIND=I32) :: n
         LOGICAL(KIND=I32) :: out
-        INTEGER(KIND=I32) :: i
 
         i = 2
         out = .FALSE.
@@ -96,8 +100,8 @@ CONTAINS
     IMPLICIT NONE
         INTEGER, PARAMETER :: I32 = selected_int_kind(32)
         INTEGER(KIND=I32) :: n
-        INTEGER(KIND=I32), ALLOCATABLE :: out(:)
         INTEGER(KIND=I32) :: k, val
+        INTEGER(KIND=I32), ALLOCATABLE :: out(:)
 
         ALLOCATE(out(1))
         out(1) = 0_i32
@@ -144,4 +148,42 @@ CONTAINS
         out = INT(MOD(x, 10**n) / 10**(n-1))
         RETURN
     END FUNCTION get_nth_digit_i
+
+    FUNCTION check_has_factors_i(n, factors) RESULT(out_bool)
+    IMPLICIT NONE
+        INTEGER :: i
+        INTEGER :: n
+        INTEGER, ALLOCATABLE :: factors(:)
+        LOGICAL :: out_bool
+
+        out_bool = .TRUE.
+        DO i=1, SIZE(factors)
+            IF (MOD(n, factors(i)) .NE. 0) THEN
+                out_bool = .FALSE.
+                RETURN
+            END IF
+        END DO
+
+        RETURN
+    END FUNCTION check_has_factors_i
+
+    FUNCTION check_has_factors_i32(n_i32, factors) RESULT(out_bool)
+    IMPLICIT NONE
+        INTEGER, PARAMETER :: I32 = selected_int_kind(32)
+        INTEGER :: i
+        INTEGER(KIND=I32) :: n_i32
+        INTEGER(KIND=I32), ALLOCATABLE :: factors(:)
+        LOGICAL :: out_bool
+
+        out_bool = .TRUE.
+        DO i=1, SIZE(factors)
+            IF (MOD(n_i32, factors(i)) .NE. 0) THEN
+                out_bool = .FALSE.
+                RETURN
+            END IF
+        END DO
+
+        RETURN
+    END FUNCTION check_has_factors_i32
+! == Iterated Binary Operations ==
 END MODULE math_utils
