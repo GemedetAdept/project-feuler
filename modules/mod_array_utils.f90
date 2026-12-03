@@ -1,25 +1,32 @@
 MODULE array_utils
     IMPLICIT NONE
-    PUBLIC :: arr_append, arr_trim_lead, fill_range
+    PUBLIC :: arr_append, arr_trim_lead, arr_reverse, fill_range
 
     INTERFACE arr_append
-        PROCEDURE arr_append_i, arr_append_i32
+        PROCEDURE arr_append_i, arr_append_i32, arr_append_arr_i, arr_append_arr_i32
     END INTERFACE arr_append
 
     INTERFACE arr_trim_lead
         PROCEDURE arr_trim_lead_i, arr_trim_lead_i32
     END INTERFACE arr_trim_lead
 
+    INTERFACE arr_reverse
+        PROCEDURE arr_reverse_i, arr_reverse_i32
+    END INTERFACE
+
     INTERFACE fill_range
         PROCEDURE fill_range_i, fill_range_i32
     END INTERFACE fill_range
     
 CONTAINS
+! == Array Appendment ==
     SUBROUTINE arr_append_i(arr, n)
     IMPLICIT NONE
         INTEGER, ALLOCATABLE :: arr(:)
         INTEGER, ALLOCATABLE :: tmp(:)
         INTEGER :: n
+
+        IF (.NOT. ALLOCATED(arr)) ALLOCATE(arr(0))
 
         ALLOCATE(tmp(SIZE(arr)+1))
         tmp(:-1) = arr(:)
@@ -38,6 +45,8 @@ CONTAINS
         INTEGER(KIND=I32), ALLOCATABLE :: tmp(:)
         INTEGER(KIND=I32) :: n
 
+        IF (.NOT. ALLOCATED(arr)) ALLOCATE(arr(0))
+
         ALLOCATE(tmp(SIZE(arr)+1))
         tmp(:-1) = arr(:)
         tmp(SIZE(tmp)) = n
@@ -48,6 +57,30 @@ CONTAINS
         DEALLOCATE(tmp)
     END SUBROUTINE arr_append_i32
 
+    SUBROUTINE arr_append_arr_i(arr_1, arr_2)
+    IMPLICIT NONE
+        INTEGER :: i
+        INTEGER, ALLOCATABLE :: arr_1(:)
+        INTEGER, ALLOCATABLE :: arr_2(:)
+
+        DO i=1, SIZE(arr_2)
+            CALL arr_append_i(arr_1, arr_2(i))
+        END DO
+    END SUBROUTINE arr_append_arr_i
+
+    SUBROUTINE arr_append_arr_i32(arr_1, arr_2)
+    IMPLICIT NONE
+        INTEGER, PARAMETER :: I32 = selected_int_kind(32)
+        INTEGER(KIND=I32) :: i
+        INTEGER(KIND=I32), ALLOCATABLE :: arr_1(:)
+        INTEGER(KIND=I32), ALLOCATABLE :: arr_2(:)
+
+        DO i=1, SIZE(arr_2)
+            CALL arr_append_i32(arr_1, arr_2(i))
+        END DO
+    END SUBROUTINE arr_append_arr_i32
+
+! == Array Trimming ==
     SUBROUTINE arr_trim_lead_i(arr, n)
     IMPLICIT NONE
         INTEGER, ALLOCATABLE :: arr(:)
@@ -83,6 +116,7 @@ CONTAINS
         RETURN
     END SUBROUTINE arr_trim_lead_i32
 
+! == Array Element Filling ==
     FUNCTION fill_range_i(min, max) RESULT(out_arr)
     IMPLICIT NONE
         INTEGER :: i
@@ -115,4 +149,38 @@ CONTAINS
 
         RETURN
     END FUNCTION fill_range_i32
+
+! == Misc. Array Utilities ==
+    SUBROUTINE arr_reverse_i(arr)
+    IMPLICIT NONE
+        INTEGER :: i, max
+        INTEGER, ALLOCATABLE :: arr(:)
+        INTEGER, ALLOCATABLE :: tmp(:)
+
+        max = SIZE(arr)
+        ALLOCATE(tmp(max))
+        
+        DO i=0, max-1
+            tmp(max-i) = arr(i+1)
+        END DO
+
+        arr = tmp
+    END SUBROUTINE arr_reverse_i
+
+    SUBROUTINE arr_reverse_i32(arr)
+    IMPLICIT NONE
+        INTEGER, PARAMETER :: I32 = selected_int_kind(32)
+        INTEGER(KIND=I32) :: i, max
+        INTEGER(KIND=I32), ALLOCATABLE :: arr(:)
+        INTEGER(KIND=I32), ALLOCATABLE :: tmp(:)
+
+        max = SIZE(arr)
+        ALLOCATE(tmp(max))
+        
+        DO i=0, max-1
+            tmp(max-i) = arr(i+1)
+        END DO
+
+        arr = tmp
+    END SUBROUTINE arr_reverse_i32
 END MODULE array_utils

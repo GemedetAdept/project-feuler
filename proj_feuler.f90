@@ -29,18 +29,15 @@ CONTAINS
 SUBROUTINE dev()
 IMPLICIT NONE
     INTEGER, PARAMETER :: I32 = selected_int_kind(32)
-    INTEGER(KIND=I32) :: i, n
-    INTEGER(KIND=I32), ALLOCATABLE :: factors(:)
+    INTEGER :: i, n
+    INTEGER, ALLOCATABLE :: factors(:)
     LOGICAL :: output
 
-    n = 2079
-    factors = fill_range(7, 16)
+    n = 720720
+    ! factors = fill_range(7, 16)
+    factors = get_factors(n)
 
-    DO i=720720, 0, -1
-    output = check_has_factors(i, factors)
-
-    IF (output .EQV. .TRUE.) WRITE(*,*) i, output
-    END DO
+    WRITE(*,FMT="(I0.2)", ADVANCE="no") factors(:)
 END SUBROUTINE dev
     
 END PROGRAM proj_feuler

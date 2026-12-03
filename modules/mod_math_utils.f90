@@ -1,7 +1,7 @@
 MODULE math_utils
     USE array_utils
     IMPLICIT NONE
-    PUBLIC :: is_prime, get_prime_factors, get_nth_digit, check_has_factors
+    PUBLIC :: is_prime, get_prime_factors, get_nth_digit, check_has_factors, get_factors
 
     INTERFACE is_prime
         PROCEDURE is_prime_i, is_prime_i32
@@ -18,6 +18,10 @@ MODULE math_utils
     INTERFACE check_has_factors
         PROCEDURE check_has_factors_i, check_has_factors_i32
     END INTERFACE check_has_factors
+
+    INTERFACE get_factors
+        PROCEDURE get_factors_i, get_factors_i32
+    END INTERFACE get_factors
 CONTAINS
     FUNCTION is_prime_i(n) RESULT(out)
     IMPLICIT NONE
@@ -185,5 +189,50 @@ CONTAINS
 
         RETURN
     END FUNCTION check_has_factors_i32
+
+    FUNCTION get_factors_i(n) RESULT(out_arr)
+    IMPLICIT NONE
+        INTEGER :: i
+        INTEGER :: n
+        INTEGER, ALLOCATABLE :: out_arr(:), pair_arr(:)
+        REAL :: sqrt_n
+
+        sqrt_n = SQRT(REAL(n))
+
+        ALLOCATE(out_arr(0))
+        DO i=1, INT(sqrt_n)
+            IF (MOD(n, i) .EQ. 0) THEN
+                CALL arr_append(out_arr, i)
+                CALL arr_append(pair_arr, (n/i))
+            END IF
+        END DO
+
+        CALL arr_reverse_i(pair_arr)
+        CALL arr_append(out_arr, pair_arr)
+        RETURN
+    END FUNCTION get_factors_i
+
+    FUNCTION get_factors_i32(n) RESULT(out_arr)
+    IMPLICIT NONE
+        INTEGER, PARAMETER :: I32 = selected_int_kind(32)
+        INTEGER(KIND=I32) :: i
+        INTEGER(KIND=I32) :: n
+        INTEGER(KIND=I32), ALLOCATABLE :: out_arr(:), pair_arr(:)
+        REAL :: sqrt_n
+
+        sqrt_n = SQRT(REAL(n))
+
+        ALLOCATE(out_arr(0))
+        DO i=1, INT(sqrt_n)
+            IF (MOD(n, i) .EQ. 0) THEN
+                CALL arr_append(out_arr, i)
+                CALL arr_append(pair_arr, (n/i))
+            END IF
+        END DO
+
+        CALL arr_reverse(pair_arr)
+        CALL arr_append(out_arr, pair_arr)
+        RETURN
+    END FUNCTION get_factors_i32
 ! == Iterated Binary Operations ==
 END MODULE math_utils
