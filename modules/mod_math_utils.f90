@@ -20,7 +20,7 @@ MODULE math_utils
     END INTERFACE check_has_factors
 
     INTERFACE get_factors
-        PROCEDURE get_factors_i, get_factors_i32
+        PROCEDURE get_factor_pairs_i, get_factor_pairs_i32
     END INTERFACE get_factors
 CONTAINS
     FUNCTION is_prime_i(n) RESULT(out)
@@ -190,7 +190,7 @@ CONTAINS
         RETURN
     END FUNCTION check_has_factors_i32
 
-    FUNCTION get_factors_i(n) RESULT(out_arr)
+    FUNCTION get_factor_pairs_i(n) RESULT(out_arr)
     IMPLICIT NONE
         INTEGER :: i
         INTEGER :: n
@@ -201,6 +201,7 @@ CONTAINS
 
         ALLOCATE(out_arr(0))
         DO i=1, INT(sqrt_n)
+
             IF (MOD(n, i) .EQ. 0) THEN
                 CALL arr_append(out_arr, i)
                 CALL arr_append(pair_arr, (n/i))
@@ -210,9 +211,9 @@ CONTAINS
         CALL arr_reverse_i(pair_arr)
         CALL arr_append(out_arr, pair_arr)
         RETURN
-    END FUNCTION get_factors_i
+    END FUNCTION get_factor_pairs_i
 
-    FUNCTION get_factors_i32(n) RESULT(out_arr)
+    FUNCTION get_factor_pairs_i32(n) RESULT(out_arr)
     IMPLICIT NONE
         INTEGER, PARAMETER :: I32 = selected_int_kind(32)
         INTEGER(KIND=I32) :: i
@@ -233,6 +234,7 @@ CONTAINS
         CALL arr_reverse(pair_arr)
         CALL arr_append(out_arr, pair_arr)
         RETURN
-    END FUNCTION get_factors_i32
+    END FUNCTION get_factor_pairs_i32
+    
 ! == Iterated Binary Operations ==
 END MODULE math_utils

@@ -131,13 +131,41 @@ CONTAINS
     ! |> What is the smallest positive number that is evenly divisible by all of the numbers 1 to 20
     SUBROUTINE solve_0005()
     IMPLICIT NONE
-        INTEGER :: i, n
-        INTEGER, ALLOCATABLE :: factors(:), subfactors(:)
-        INTEGER :: factor, product
+        INTEGER :: i, j, n
+        INTEGER, ALLOCATABLE :: factors(:), subfactors(:), tmp(:)
         INTEGER :: out
+
+    INTEGER, DIMENSION(8) :: clock
+    CALL DATE_AND_TIME(VALUES=clock)
 
         ! This solution is focused on continuous ranges of values, but if I did it right it *should* also be generalized
         factors = (/(i, i=1, 20)/)
+        ALLOCATE(subfactors(0))
+
+        IF (MAXVAL(factors) .LE. 4) THEN
+            out = PRODUCT(factors)
+
+        ELSE
+            DO i=1, SIZE(factors)
+                IF (i .LE. 3) CYCLE
+
+                tmp = get_factors(i)
+                DO j=1, SIZE(tmp)
+                    IF (tmp(j) .EQ. 1 .OR. tmp(j) .EQ. i) CYCLE
+                    CALL arr_append(subfactors, tmp(j))
+                END DO
+
+                WRITE(*,*) tmp
+
+                DEALLOCATE(tmp)
+            END DO
+
+            WRITE(*,*) subfactors
+            out = PRODUCT(factors) / (PRODUCT(subfactors)/2)
+        END IF
     
+        WRITE(*,"(A33)") "|Problem #0005: Smallest Multiple"
+        WRITE(*,"(A4, A11, I0)") "", "Solution = ", out
+        CALL print_elapsed(clock)        
     END SUBROUTINE solve_0005
 END MODULE solve
