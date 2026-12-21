@@ -1,9 +1,10 @@
 MODULE array_utils
     IMPLICIT NONE
-    PUBLIC :: arr_append, arr_trim_lead, arr_reverse, fill_range
+    PUBLIC :: arr_append, arr_trim_lead, arr_reverse, fill_range, exists_in_arr, arr_fill
 
     INTERFACE arr_append
-        PROCEDURE arr_append_i, arr_append_i32, arr_append_arr_i, arr_append_arr_i32
+        PROCEDURE arr_append_i, arr_append_i32, arr_append_bool, &
+                    arr_append_arr_i, arr_append_arr_i32
     END INTERFACE arr_append
 
     INTERFACE arr_trim_lead
@@ -18,6 +19,13 @@ MODULE array_utils
         PROCEDURE fill_range_i, fill_range_i32
     END INTERFACE fill_range
     
+    INTERFACE exists_in_arr
+        PROCEDURE exists_in_arr_i
+    END INTERFACE exists_in_arr
+
+    INTERFACE arr_fill
+        PROCEDURE arr_fill_bool
+    END INTERFACE arr_fill
 CONTAINS
 ! == Array Appendment ==
     SUBROUTINE arr_append_i(arr, n)
@@ -56,6 +64,24 @@ CONTAINS
         arr(:) = tmp(:)
         DEALLOCATE(tmp)
     END SUBROUTINE arr_append_i32
+
+    SUBROUTINE arr_append_bool(arr, n)
+    IMPLICIT NONE
+        LOGICAL, ALLOCATABLE :: arr(:)
+        LOGICAL, ALLOCATABLE :: tmp(:)
+        LOGICAL :: n
+
+        IF (.NOT. ALLOCATED(arr)) ALLOCATE(arr(0))
+
+        ALLOCATE(tmp(SIZE(arr)+1))
+        tmp(:-1) = arr(:)
+        tmp(SIZE(tmp)) = n
+        DEALLOCATE(arr)
+
+        ALLOCATE(arr(SIZE(tmp)))
+        arr(:) = tmp(:)
+        DEALLOCATE(tmp)
+    END SUBROUTINE arr_append_bool
 
     SUBROUTINE arr_append_arr_i(arr_1, arr_2)
     IMPLICIT NONE
@@ -150,6 +176,34 @@ CONTAINS
         RETURN
     END FUNCTION fill_range_i32
 
+    SUBROUTINE arr_fill_bool(arr, bool)
+    IMPLICIT NONE
+        INTEGER :: i
+        LOGICAL, ALLOCATABLE :: arr(:)
+        LOGICAL :: bool
+
+        DO i=1, SIZE(arr)
+            arr(i) = bool
+        END DO
+    END SUBROUTINE arr_fill_bool
+
+! == Array Search & Check ==
+    FUNCTION exists_in_arr_i(n, arr) RESULT(out_bool)
+        INTEGER :: i
+        INTEGER :: n
+        INTEGER, ALLOCATABLE :: arr(:)
+        LOGICAL :: out_bool
+
+        out_bool = .FALSE.
+        DO i=1, SIZE(arr)
+            IF (n .EQ. arr(i)) THEN
+                out_bool = .TRUE.
+                RETURN
+            END IF
+        END DO
+
+        RETURN
+    END FUNCTION exists_in_arr_i
 ! == Misc. Array Utilities ==
     SUBROUTINE arr_reverse_i(arr)
     IMPLICIT NONE
