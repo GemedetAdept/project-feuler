@@ -131,6 +131,13 @@ CONTAINS
     ! |> What is the smallest positive number that is evenly divisible by all of the numbers 1 to 20
     SUBROUTINE solve_0005()
     IMPLICIT NONE
-        
+        INTEGER :: i, n
+        INTEGER, ALLOCATABLE :: factors(:), subfactors(:)
+        INTEGER :: factor, product
+        INTEGER :: out
+
+        ! This solution is focused on continuous ranges of values, but if I did it right it *should* also be generalized
+        factors = (/(i, i=1, 20)/)
+    
     END SUBROUTINE solve_0005
 END MODULE solve

@@ -29,7 +29,6 @@ PROGRAM proj_feuler
 CONTAINS
 SUBROUTINE dev()
 IMPLICIT NONE
-
 END SUBROUTINE dev
     
 END PROGRAM proj_feuler
