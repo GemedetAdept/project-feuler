@@ -131,38 +131,38 @@ CONTAINS
     ! |> What is the smallest positive number that is evenly divisible by all of the numbers 1 to 20
     SUBROUTINE solve_0005()
     IMPLICIT NONE
-        INTEGER :: i, j, n
-        INTEGER, ALLOCATABLE :: factors(:), subfactors(:), tmp(:)
-        INTEGER :: out
+        INTEGER, PARAMETER :: I32 = selected_int_kind(32)
+        INTEGER(KIND=I32) :: i, j, n
+        INTEGER(KIND=I32), ALLOCATABLE :: factors(:), subfactors(:), tmp(:)
+        INTEGER(KIND=I32) :: out
 
     INTEGER, DIMENSION(8) :: clock
     CALL DATE_AND_TIME(VALUES=clock)
-
-        ! This solution is focused on continuous ranges of values, but if I did it right it *should* also be generalized
+     ! This solution is focused on continuous ranges of values, but if I did it right it *should* also be generalized
+        
         factors = (/(i, i=1, 20)/)
-        ALLOCATE(subfactors(0))
+        
+        DO i=1, SIZE(factors)
+            tmp = get_factors(factors(i))
+            
+            IF (factors(i) .EQ. 2) CALL arr_append_i32(subfactors, 2_i32)
+            IF (factors(i) .LE. 3) CYCLE
+            IF (factors(i) .EQ. MAXVAL(factors)) CYCLE
+            
+            IF (is_prime(factors(i))) CALL arr_append_I32(subfactors, factors(i))
 
-        IF (MAXVAL(factors) .LE. 4) THEN
-            out = PRODUCT(factors)
-
-        ELSE
-            DO i=1, SIZE(factors)
-                IF (i .LE. 3) CYCLE
-
-                tmp = get_factors(i)
-                DO j=1, SIZE(tmp)
-                    IF (tmp(j) .EQ. 1 .OR. tmp(j) .EQ. i) CYCLE
-                    CALL arr_append(subfactors, tmp(j))
-                END DO
-
-                WRITE(*,*) tmp
-
-                DEALLOCATE(tmp)
+            DO j=1, SIZE(tmp)
+                IF (tmp(j) .EQ. 1 .OR. tmp(j) .EQ. factors(i)) CYCLE
+                
+                CALL arr_append(subfactors, tmp(j))
             END DO
+        END DO
 
-            WRITE(*,*) subfactors
-            out = PRODUCT(factors) / (PRODUCT(subfactors)/2)
-        END IF
+        out = (PRODUCT(subfactors)/2)
+        IF (MAXVAL(factors) .LE. 4) out = PRODUCT(factors)
+
+        ! WRITE(*,*) subfactors(:)
+        WRITE(*,*) check_has_factors(out, factors)
     
         WRITE(*,"(A33)") "|Problem #0005: Smallest Multiple"
         WRITE(*,"(A4, A11, I0)") "", "Solution = ", out
