@@ -131,41 +131,6 @@ CONTAINS
     ! |> What is the smallest positive number that is evenly divisible by all of the numbers 1 to 20
     SUBROUTINE solve_0005()
     IMPLICIT NONE
-        INTEGER, PARAMETER :: I32 = selected_int_kind(32)
-        INTEGER(KIND=I32) :: i, j, n
-        INTEGER(KIND=I32), ALLOCATABLE :: factors(:), subfactors(:), tmp(:)
-        INTEGER(KIND=I32) :: out
-
-    INTEGER, DIMENSION(8) :: clock
-    CALL DATE_AND_TIME(VALUES=clock)
-     ! This solution is focused on continuous ranges of values, but if I did it right it *should* also be generalized
         
-        factors = (/(i, i=1, 20)/)
-        
-        DO i=1, SIZE(factors)
-            tmp = get_factors(factors(i))
-            
-            IF (factors(i) .EQ. 2) CALL arr_append_i32(subfactors, 2_i32)
-            IF (factors(i) .LE. 3) CYCLE
-            IF (factors(i) .EQ. MAXVAL(factors)) CYCLE
-            
-            IF (is_prime(factors(i))) CALL arr_append_I32(subfactors, factors(i))
-
-            DO j=1, SIZE(tmp)
-                IF (tmp(j) .EQ. 1 .OR. tmp(j) .EQ. factors(i)) CYCLE
-                
-                CALL arr_append(subfactors, tmp(j))
-            END DO
-        END DO
-
-        out = (PRODUCT(subfactors)/2)
-        IF (MAXVAL(factors) .LE. 4) out = PRODUCT(factors)
-
-        ! WRITE(*,*) subfactors(:)
-        WRITE(*,*) check_has_factors(out, factors)
-    
-        WRITE(*,"(A33)") "|Problem #0005: Smallest Multiple"
-        WRITE(*,"(A4, A11, I0)") "", "Solution = ", out
-        CALL print_elapsed(clock)        
     END SUBROUTINE solve_0005
 END MODULE solve
