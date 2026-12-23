@@ -139,13 +139,16 @@ CONTAINS
     IMPLICIT NONE
     INTEGER, PARAMETER :: I32 = selected_int_kind(32)
         INTEGER(KIND=I32) :: i, j
+        INTEGER(KIND=I32) :: min, max
         INTEGER(KIND=I32), ALLOCATABLE :: divisors(:), factors(:), factorization(:)
         INTEGER(KIND=I32) :: out
 
     INTEGER, DIMENSION(8) :: clock
     CALL DATE_AND_TIME(VALUES=clock)
         
-        divisors = fill_range_i32(1_i32, 20_i32)
+        min = 1_i32
+        max = 20_i32
+        divisors = fill_range_i32(min, max)
         CALL arr_reverse(divisors)
 
         DO i=1, SIZE(divisors)

@@ -1,6 +1,6 @@
 MODULE array_utils
     IMPLICIT NONE
-    PUBLIC :: arr_append, arr_trim_lead, arr_reverse, fill_range, exists_in_arr, arr_fill
+    PUBLIC :: arr_append, arr_trim_lead, arr_reverse, fill_range, is_in_arr, arr_fill
 
     INTERFACE arr_append
         PROCEDURE arr_append_i, arr_append_i32, arr_append_bool, &
@@ -19,9 +19,9 @@ MODULE array_utils
         PROCEDURE fill_range_i, fill_range_i32
     END INTERFACE fill_range
     
-    INTERFACE exists_in_arr
-        PROCEDURE exists_in_arr_i
-    END INTERFACE exists_in_arr
+    INTERFACE is_in_arr
+        PROCEDURE is_in_arr_i, is_in_arr_i32
+    END INTERFACE is_in_arr
 
     INTERFACE arr_fill
         PROCEDURE arr_fill_bool
@@ -188,7 +188,7 @@ CONTAINS
     END SUBROUTINE arr_fill_bool
 
 ! == Array Search & Check ==
-    FUNCTION exists_in_arr_i(n, arr) RESULT(out_bool)
+    FUNCTION is_in_arr_i(n, arr) RESULT(out_bool)
         INTEGER :: i
         INTEGER :: n
         INTEGER, ALLOCATABLE :: arr(:)
@@ -203,7 +203,25 @@ CONTAINS
         END DO
 
         RETURN
-    END FUNCTION exists_in_arr_i
+    END FUNCTION is_in_arr_i
+
+    FUNCTION is_in_arr_i32(n, arr) RESULT(out_bool)
+    INTEGER, PARAMETER :: I32 = selected_int_kind(32)
+        INTEGER(KIND=I32) :: i
+        INTEGER(KIND=I32) :: n
+        INTEGER(KIND=I32), ALLOCATABLE :: arr(:)
+        LOGICAL :: out_bool
+
+        out_bool = .FALSE.
+        DO i=1, SIZE(arr)
+            IF (n .EQ. arr(i)) THEN
+                out_bool = .TRUE.
+                RETURN
+            END IF
+        END DO
+
+        RETURN
+    END FUNCTION is_in_arr_i32
 ! == Misc. Array Utilities ==
     SUBROUTINE arr_reverse_i(arr)
     IMPLICIT NONE
