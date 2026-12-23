@@ -141,7 +141,7 @@ CONTAINS
         INTEGER(KIND=I32) :: i, j
         INTEGER(KIND=I32) :: min, max
         INTEGER(KIND=I32), ALLOCATABLE :: divisors(:), factors(:), factorization(:)
-        INTEGER(KIND=I32) :: out
+        INTEGER(KIND=I32) :: out, prev
 
     INTEGER, DIMENSION(8) :: clock
     CALL DATE_AND_TIME(VALUES=clock)
@@ -165,7 +165,13 @@ CONTAINS
             j = j+1
         END DO
 
-        out = PRODUCT(factorization)
+        ! It's a bit clunky, but this whittles it down
+        prev = PRODUCT(factorization)
+        DO WHILE (check_has_factors(prev, divisors))
+            out = prev
+
+            prev = prev/20_i32
+        END DO
 
         WRITE(*,"(A33)") "|Problem #0005: Smallest Multiple"
         WRITE(*,"(A4, A11, I0)") "", "Solution = ", out

@@ -127,12 +127,12 @@ CONTAINS
 
             val = (6*k)-1
             IF (is_prime(val) .AND. MOD(n,val) .EQ. 0) THEN
-                CALL arr_append(out, val)
+                IF (.NOT. is_in_arr(val, out)) CALL arr_append(out, val)
             END IF
 
             val = (6*k)+1
             IF (is_prime(val) .AND. MOD(n,val) .EQ. 0) THEN
-                CALL arr_append(out, val)
+                IF (.NOT. is_in_arr(val, out)) CALL arr_append(out, val)
             END IF
 
             k = k+1
