@@ -108,11 +108,10 @@ CONTAINS
     IMPLICIT NONE
         INTEGER, PARAMETER :: I32 = selected_int_kind(32)
         INTEGER(KIND=I32) :: n
-        INTEGER(KIND=I32) :: k, val
+        INTEGER(KIND=I32) :: k, max, val
         INTEGER(KIND=I32), ALLOCATABLE :: out(:)
 
-        ALLOCATE(out(1))
-        out(1) = 0_i32
+        ALLOCATE(out(0))
 
         IF (n .LE. 1) RETURN
         IF (n .EQ. 2 .OR. n .EQ. 4) THEN
@@ -123,25 +122,26 @@ CONTAINS
             RETURN
         END IF
 
-        DO WHILE (k .LE. n/6)
-            IF (MOD(k,2) .EQ. 0) CONTINUE
+        IF (MOD(n, 2_i32) .EQ. 0) CALL arr_append(out, 2_i32)
+        IF (MOD(n, 3_i32) .EQ. 0) CALL arr_append(out, 3_i32)
+
+        k = 1_i32
+        max = (n/6_i32)
+        DO WHILE (k .LE. max)
 
             val = (6*k)-1
             IF (is_prime(val) .AND. MOD(n,val) .EQ. 0) THEN
                 CALL arr_append(out, val)
-                WRITE(*,"(A14, I0)") "Prime factor: ", val
             END IF
 
             val = (6*k)+1
             IF (is_prime(val) .AND. MOD(n,val) .EQ. 0) THEN
                 CALL arr_append(out, val)
-                WRITE(*,"(A14, I0)") "Prime factor: ", val
             END IF
 
             k = k+1
         END DO
 
-        CALL arr_trim_lead(out, 1_i32)
         RETURN 
     END FUNCTION get_prime_factors_i32
 

@@ -129,8 +129,33 @@ CONTAINS
 
     ! Problem #0005 : Smallest Multiple
     ! |> What is the smallest positive number that is evenly divisible by all of the numbers 1 to 20
+    ! Note: for anyone who somehow decides to look through this, the reason there's so many reworks and long gaps between commits
+    !       is that I'm working through these on paper as edification and trying to work the problem before resorting to looking
+    !       for established algorithms and theories
+    ! 
+    ! This implementation requires a sorted range of values, but given that the problem provides the range [1,20] as an input,
+    ! we can simply generate the range. For other implementations, a sorting step is needed.
     SUBROUTINE solve_0005()
     IMPLICIT NONE
+    INTEGER, PARAMETER :: I32 = selected_int_kind(32)
+        INTEGER(KIND=I32) :: i, j, k
+        INTEGER(KIND=I32), ALLOCATABLE :: divisors(:), factors(:), factorization(:)
         
+        divisors = fill_range_i32(1_i32, 20_i32)
+        CALL arr_reverse(divisors)
+
+        DO i=1, SIZE(divisors)
+            IF (is_prime(divisors(i))) THEN
+                j = i
+                EXIT
+            END IF
+        END DO
+
+        DO WHILE (j .LE. SIZE(divisors))
+            factors = get_prime_factors(divisors(j))
+            WRITE(*,*) factors
+
+            j = j+1
+        END DO
     END SUBROUTINE solve_0005
 END MODULE solve
