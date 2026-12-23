@@ -113,12 +113,8 @@ CONTAINS
 
         ALLOCATE(out(0))
 
-        IF (n .LE. 1) RETURN
-        IF (n .EQ. 2 .OR. n .EQ. 4) THEN
-            out(1) = 2_i32
-            RETURN
-        ELSE IF (n .EQ. 3) THEN
-            out(1) = 3_i32
+        IF (is_prime(n)) THEN
+            CALL arr_append(out, n)
             RETURN
         END IF
 

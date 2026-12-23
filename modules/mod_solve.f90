@@ -138,7 +138,7 @@ CONTAINS
     SUBROUTINE solve_0005()
     IMPLICIT NONE
     INTEGER, PARAMETER :: I32 = selected_int_kind(32)
-        INTEGER(KIND=I32) :: i, j, k
+        INTEGER(KIND=I32) :: i, j
         INTEGER(KIND=I32), ALLOCATABLE :: divisors(:), factors(:), factorization(:)
         
         divisors = fill_range_i32(1_i32, 20_i32)
@@ -153,9 +153,12 @@ CONTAINS
 
         DO WHILE (j .LE. SIZE(divisors))
             factors = get_prime_factors(divisors(j))
-            WRITE(*,*) factors
+            CALL arr_append(factorization, factors)
 
             j = j+1
         END DO
+
+        WRITE(*,*) PRODUCT(factorization)
+        WRITE(*,'(I0)') factorization(:)
     END SUBROUTINE solve_0005
 END MODULE solve
