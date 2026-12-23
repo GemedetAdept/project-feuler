@@ -140,6 +140,10 @@ CONTAINS
     INTEGER, PARAMETER :: I32 = selected_int_kind(32)
         INTEGER(KIND=I32) :: i, j
         INTEGER(KIND=I32), ALLOCATABLE :: divisors(:), factors(:), factorization(:)
+        INTEGER(KIND=I32) :: out
+
+    INTEGER, DIMENSION(8) :: clock
+    CALL DATE_AND_TIME(VALUES=clock)
         
         divisors = fill_range_i32(1_i32, 20_i32)
         CALL arr_reverse(divisors)
@@ -158,7 +162,10 @@ CONTAINS
             j = j+1
         END DO
 
-        WRITE(*,*) PRODUCT(factorization)
-        WRITE(*,'(I0)') factorization(:)
+        out = PRODUCT(factorization)
+
+        WRITE(*,"(A33)") "|Problem #0005: Smallest Multiple"
+        WRITE(*,"(A4, A11, I0)") "", "Solution = ", out
+        CALL print_elapsed(clock)
     END SUBROUTINE solve_0005
 END MODULE solve
