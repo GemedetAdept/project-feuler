@@ -10,7 +10,7 @@ Fortran 90 programs to solve Project Euler problems
 | 0004 | Largest Palindrome Product | 00.013 s | 2026-12-01 |
 | 0005 | Smallest Multiple | 00.477 s | 2026-12-23 |
 | 0006 | Sum Square Difference | 00.000 s | 2026-12-23 |
-| 0007 | 10 001st Prime | / | / |
+| 0007 | 10001st Prime | 00.005 s | 2026-12-24 |
 | 0008 | Largest Product in a Series | / | / |
 | 0009 | Special Pythagorean Triplet | / | / |
 | 0010 | Summation of Primes | / | / |

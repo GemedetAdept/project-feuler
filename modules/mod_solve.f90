@@ -6,7 +6,7 @@ MODULE solve
     IMPLICIT NONE
 
 CONTAINS
-    ! Problem #0001 : Multiples of 3 or 5
+! Problem #0001 : Multiples of 3 or 5
     ! |> Find the sum of all the multiples of 3 or 5 below 1000
     SUBROUTINE solve_0001()
     IMPLICIT NONE
@@ -28,7 +28,7 @@ CONTAINS
         CALL print_elapsed(clock)
     END SUBROUTINE solve_0001
 
-    ! Problem #0002 : Even Fibonacci Numbers
+! Problem #0002 : Even Fibonacci Numbers
     ! |> By considering the terms in the Fibonacci sequence whose values do not exceed four million, find the sum of the even-valued terms.
 
     SUBROUTINE solve_0002()
@@ -58,7 +58,7 @@ CONTAINS
         CALL print_elapsed(clock)
     END SUBROUTINE solve_0002
 
-    ! Problem #0003 : Largest Prime Factor
+! Problem #0003 : Largest Prime Factor
     ! |> What is the largest prime factor of the number 600851475143
     ! Notes: I'm glad to have the prime functions now, but man was I overcomplicating this one by trying to check for primes first
     SUBROUTINE solve_0003()
@@ -84,7 +84,7 @@ CONTAINS
         CALL print_elapsed(clock)
     END SUBROUTINE solve_0003
 
-    ! Problem #0004 : Largest Palindrome Product
+! Problem #0004 : Largest Palindrome Product
     ! |> Find the largest palindrome made from the product of two 3-digit numbers
     !    Generalized to find the largest palindromic product of n1- and n2- digit numbers
     SUBROUTINE solve_0004()
@@ -127,7 +127,7 @@ CONTAINS
         CALL print_elapsed(clock)
     END SUBROUTINE solve_0004
 
-    ! Problem #0005 : Smallest Multiple
+! Problem #0005 : Smallest Multiple
     ! |> What is the smallest positive number that is evenly divisible by all of the numbers 1 to 20
     ! Note: for anyone who somehow decides to look through this, the reason there's so many reworks and long gaps between commits
     !       is that I'm working through these on paper as edification and trying to work the problem before resorting to looking
@@ -187,6 +187,7 @@ CONTAINS
         CALL print_elapsed(clock)
     END SUBROUTINE solve_0005
 
+! Problem #0006 : Sum Square Difference
     SUBROUTINE solve_0006()
     IMPLICIT NONE
         INTEGER :: i
@@ -215,4 +216,18 @@ CONTAINS
         WRITE(*,"(A4, A11, I0)") "", "Solution = ", out
         CALL print_elapsed(clock)
     END SUBROUTINE solve_0006
+
+! Problem #0007 : 10001st Prime
+    SUBROUTINE solve_0007()
+    IMPLICIT NONE
+        INTEGER :: out
+    INTEGER, DIMENSION(8) :: clock
+    CALL DATE_AND_TIME(VALUES=clock)
+        
+        out = get_nth_prime(10001)
+
+        WRITE(*,"(A29)") "|Problem #0007: 10001st Prime"
+        WRITE(*,"(A4, A11, I0)") "", "Solution = ", out
+        CALL print_elapsed(clock)
+    END SUBROUTINE solve_0007
 END MODULE solve

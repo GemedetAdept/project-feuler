@@ -1,6 +1,6 @@
 ! ┌────────────────────────────────────────┐ ┌──────────────────────┐
-! │Project Feuler - github.com/GemedetAdept│ │Solved:     0006/1020 │
-! ├────────────────────────────────────────┤ │Last Solve: 2026-12-23│
+! │Project Feuler - github.com/GemedetAdept│ │Solved:     0007/1024 │
+! ├────────────────────────────────────────┤ │Last Solve: 2026-12-24│
 ! │Fortran 90 programs written to solve    │ ╘══════════════════════╛
 ! │the problems on Project Euler, found    │                         
 ! │here: projecteuler.net                  │                         
@@ -26,6 +26,7 @@ PROGRAM proj_feuler
     CALL solve_0004()
     ! CALL solve_0005()
     CALL solve_0006()
+    CALL solve_0007()
 
     CALL dev()
 CONTAINS
