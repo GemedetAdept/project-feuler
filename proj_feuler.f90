@@ -46,6 +46,8 @@ IMPLICIT NONE
     out_i = str_to_i32(in_i, 0)
     out_i128 = str_to_i128(in_i128, 0_i128)
 
+    WRITE(*,*) int_to_str(out_i)
+    WRITE(*,*) int_to_str(out_i128)
     WRITE(*,"(I10)") out_i
     WRITE(*,"(I39)") out_i128
 END SUBROUTINE dev

@@ -12,6 +12,10 @@ MODULE string_utils
         PROCEDURE str_to_i32, str_to_i128
     END INTERFACE str_to_int
 
+    INTERFACE int_to_str
+        PROCEDURE i32_to_str, i128_to_str
+    END INTERFACE int_to_str
+
     INTERFACE is_palindromic
         PROCEDURE is_palindromic_i
     END INTERFACE is_palindromic
@@ -101,6 +105,35 @@ CONTAINS
             RETURN
         END IF
     END FUNCTION str_to_i128
+
+    FUNCTION i32_to_str(in_i32) RESULT(out)
+        IMPLICIT NONE
+
+        INTEGER :: in_i32, i_len
+        CHARACTER(LEN=:), ALLOCATABLE :: out
+
+        i_len = int_len_i(in_i32)
+        ALLOCATE(CHARACTER(LEN=i_len) :: out)
+
+        WRITE(out, "(I0)") in_i32
+
+        RETURN
+    END FUNCTION i32_to_str
+
+    FUNCTION i128_to_str(in_i128) RESULT(out)
+        IMPLICIT NONE
+        INTEGER, PARAMETER :: I128 = selected_int_kind(32)
+
+        INTEGER(KIND=I128) :: in_i128, i_len
+        CHARACTER(LEN=:), ALLOCATABLE :: out
+
+        i_len = int_len_i128(in_i128)
+        ALLOCATE(CHARACTER(LEN=i_len) :: out)
+
+        WRITE(out, "(I0)") in_i128
+
+        RETURN
+    END FUNCTION i128_to_str
 
     FUNCTION is_palindromic_i(n) RESULT(out)
         IMPLICIT NONE
