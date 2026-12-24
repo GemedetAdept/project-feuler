@@ -1,7 +1,7 @@
 MODULE math_utils
     USE array_utils
     IMPLICIT NONE
-    PUBLIC :: is_prime, get_prime_factors, get_nth_digit, check_has_factors, get_factors, get_factor_pairs
+    PUBLIC :: is_prime, get_prime_factors, get_nth_prime, get_nth_digit, check_has_factors, get_factors, get_factor_pairs
 
     INTERFACE is_prime
         PROCEDURE is_prime_i, is_prime_i32
@@ -10,6 +10,10 @@ MODULE math_utils
     INTERFACE get_prime_factors
         PROCEDURE get_prime_factors_i, get_prime_factors_i32
     END INTERFACE get_prime_factors
+
+    INTERFACE get_nth_prime
+        PROCEDURE get_nth_prime_i, get_nth_prime_i32
+    END INTERFACE
 
     INTERFACE get_nth_digit
         PROCEDURE get_nth_digit_i
@@ -27,6 +31,7 @@ MODULE math_utils
         PROCEDURE get_factor_pairs_i, get_factor_pairs_i32
     END INTERFACE get_factor_pairs
 CONTAINS
+! == Primes ==
     FUNCTION is_prime_i(n) RESULT(out)
         IMPLICIT NONE
         INTEGER :: n
@@ -66,18 +71,50 @@ CONTAINS
         RETURN
     END FUNCTION is_prime_i32
 
-    FUNCTION get_nth_digit_i(x, n) RESULT(out)
-        IMPLICIT NONE
-        INTEGER :: x
+    FUNCTION get_nth_prime_i(n) RESULT(out)
+    IMPLICIT NONE
         INTEGER :: n
         INTEGER :: out
+        INTEGER :: i, k
 
-        ! TODO : out of bounds check
+        IF (n .EQ. 1) THEN
+            out = 2
+            RETURN
+        END IF
 
-        out = INT(MOD(x, 10**n) / 10**(n-1))
+        k = 1
+        i = 1
+        DO WHILE (k .LT. n)
+            i = i+2
+            IF (is_prime_i(i)) k = k+1
+        END DO
+
+        out = i
         RETURN
-    END FUNCTION get_nth_digit_i
+    END FUNCTION get_nth_prime_i
 
+    FUNCTION get_nth_prime_i32(n) RESULT(out)
+    IMPLICIT NONE
+        INTEGER, PARAMETER :: I32 = selected_int_kind(32)
+        INTEGER(KIND=I32) :: n
+        INTEGER(KIND=I32) :: out
+        INTEGER(KIND=I32) :: i, k
+
+        IF (n .EQ. 1_i32) THEN
+            out = 2_i32
+            RETURN
+        END IF
+
+        k = 1_i32
+        i = 1_i32
+        DO WHILE (k .LT. n)
+            i = i+2_i32
+            IF (is_prime_i32(i)) k = k+1_i32
+        END DO
+
+        out = i
+        RETURN
+    END FUNCTION get_nth_prime_i32
 ! == Factors and Divisors ==
     FUNCTION get_prime_factors_i(n) RESULT(out)
         IMPLICIT NONE
@@ -277,5 +314,18 @@ CONTAINS
     END FUNCTION get_factor_pairs_i32
     
 ! == Iterated Binary Operations ==
+
+! == General / Misc. ==
+    FUNCTION get_nth_digit_i(x, n) RESULT(out)
+        IMPLICIT NONE
+        INTEGER :: x
+        INTEGER :: n
+        INTEGER :: out
+
+        ! TODO : out of bounds check
+
+        out = INT(MOD(x, 10**n) / 10**(n-1))
+        RETURN
+    END FUNCTION get_nth_digit_i
 
 END MODULE math_utils
