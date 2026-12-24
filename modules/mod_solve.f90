@@ -141,7 +141,7 @@ CONTAINS
         INTEGER(KIND=I32) :: i, j
         INTEGER(KIND=I32) :: min, max
         INTEGER(KIND=I32), ALLOCATABLE :: divisors(:), factors(:), factorization(:)
-        INTEGER(KIND=I32) :: out, prev
+        INTEGER(KIND=I32) :: out, lowest
 
     INTEGER, DIMENSION(8) :: clock
     CALL DATE_AND_TIME(VALUES=clock)
@@ -149,28 +149,40 @@ CONTAINS
         min = 1_i32
         max = 20_i32
         divisors = fill_range_i32(min, max)
-        CALL arr_reverse(divisors)
 
         DO i=1, SIZE(divisors)
-            IF (is_prime(divisors(i))) THEN
-                j = i
-                EXIT
+            CALL arr_append(factors, get_prime_factors(divisors(i)))
+        END DO
+
+        DO i=1, SIZE(factors)
+            IF (i .EQ. 1) THEN
+                CALL arr_append(factorization, factors(i))
+            ELSE IF (.NOT. is_in_arr(factors(i), factorization)) THEN
+                CALL arr_append(factorization, factors(i))
             END IF
         END DO
 
-        DO WHILE (j .LE. SIZE(divisors))
-            factors = get_prime_factors(divisors(j))
-            CALL arr_append(factorization, factors)
+        ! This is a really clunky and not at all elegant way of doing this, but without searching for an existing algorithm and with my
+        ! current mathematics ability, this is the best I've got.
+        !
+        ! My thinking is to bring up the minimum prime factorization to being divisible by the maximum divisor so that when checking
+        ! for all of the divisors the loop can increment by the max value each time
+        i = PRODUCT(factorization)
+        DO WHILE (.TRUE.)
+            IF (MOD(i, max) .EQ. 0) THEN
+                EXIT
+            END IF
 
-            j = j+1
+            i = i+1
         END DO
 
-        ! It's a bit clunky, but this whittles it down
-        prev = PRODUCT(factorization)
-        DO WHILE (check_has_factors(prev, divisors))
-            out = prev
+        DO WHILE (.TRUE.)
+            IF (check_has_factors(i, divisors)) THEN
+                out = i
+                EXIT
+            END IF
 
-            prev = prev/20_i32
+            i = i+max
         END DO
 
         WRITE(*,"(A33)") "|Problem #0005: Smallest Multiple"

@@ -4,11 +4,11 @@ Fortran 90 programs to solve Project Euler problems
 ## Problems List
 | # | Title | Runtime | Complete Date |
 |:-:|-------|:-------:|:--------------|
-| 0001 | Multiples of 3 or 5 | / | 2026-11-27 |
-| 0002 | Even Fibonacci Numbers | / | 2026-11-27 |
-| 0003 | Largest Prime Factor | / | 2026-11-29 |
-| 0004 | Largest Palindrome Product | / | 2026-12-01 |
-| 0005 | Smallest Multiple | / | / |
+| 0001 | Multiples of 3 or 5 | 00.000 s | 2026-11-27 |
+| 0002 | Even Fibonacci Numbers | 00.001 s | 2026-11-27 |
+| 0003 | Largest Prime Factor | 00.006 s | 2026-11-29 |
+| 0004 | Largest Palindrome Product | 00.013 s | 2026-12-01 |
+| 0005 | Smallest Multiple | 00.477 s | 2026-12-23 |
 | 0006 | Sum Square Difference | / | / |
 | 0007 | 10 001st Prime | / | / |
 | 0008 | Largest Product in a Series | / | / |

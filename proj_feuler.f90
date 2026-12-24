@@ -1,6 +1,6 @@
 ! ┌────────────────────────────────────────┐ ┌──────────────────────┐
-! │Project Feuler - github.com/GemedetAdept│ │Solved:     0004/1020 │
-! ├────────────────────────────────────────┤ │Last Solve: 2026-12-01│
+! │Project Feuler - github.com/GemedetAdept│ │Solved:     0005/1020 │
+! ├────────────────────────────────────────┤ │Last Solve: 2026-12-23│
 ! │Fortran 90 programs written to solve    │ ╘══════════════════════╛
 ! │the problems on Project Euler, found    │                         
 ! │here: projecteuler.net                  │                         
@@ -23,14 +23,13 @@ PROGRAM proj_feuler
     CALL solve_0002()
     CALL solve_0003()
     CALL solve_0004()
-
-    ! NOTE: The I32 prime factors function has been updated for this problem, but the other versions need updating too
-    CALL solve_0005()
+    CALL solve_0005() ! NOTE: The I32 prime factors function has been updated for this problem, but the other versions need updating too
 
     ! CALL dev()
 CONTAINS
 SUBROUTINE dev()
 IMPLICIT NONE
+    ! INTEGER, PARAMETER :: I32 = selected_int_kind(32)
+    ! INTEGER(KIND=I32) :: i, min, max
 END SUBROUTINE dev
-    
 END PROGRAM proj_feuler
