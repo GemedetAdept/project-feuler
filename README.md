@@ -1,9 +1,11 @@
 # Project Feuler
+
 Fortran 90 programs to solve Project Euler problems
 
 ## Problems List
+
 | # | Title | Runtime | Complete Date |
-|:-:|-------|:-------:|:--------------|
+| :-: | ------- | :-------: | :--------------: |
 | 0001 | Multiples of 3 or 5 | 00.000 s | 2026-11-27 |
 | 0002 | Even Fibonacci Numbers | 00.001 s | 2026-11-27 |
 | 0003 | Largest Prime Factor | 00.006 s | 2026-11-29 |
@@ -48,9 +50,9 @@ Fortran 90 programs to solve Project Euler problems
 | 0042 | Coded Triangle Numbers | / | / |
 | 0043 | Sub-string Divisibility | / | / |
 | 0044 | Pentagon Numbers | / | / |
-| 0045 | Triangular, Pentagonal, and Hexagonal	 | / | / |
-| 0046 | Goldbach's Other Conjecture	 | / | / |
-| 0047 | Distinct Primes Factors	 | / | / |
-| 0048 | Self Powers	 | / | / |
-| 0049 | Prime Permutations	 | / | / |
+| 0045 | Triangular, Pentagonal, and Hexagonal | / | / |
+| 0046 | Goldbach's Other Conjecture | / | / |
+| 0047 | Distinct Primes Factors | / | / |
+| 0048 | Self Powers | / | / |
+| 0049 | Prime Permutations | / | / |
 | 0050 | Consecutive Prime Sum | / | / |
