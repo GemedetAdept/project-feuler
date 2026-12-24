@@ -14,15 +14,16 @@ MODULE string_utils
 
 CONTAINS
     FUNCTION int_len_i(n_i) RESULT(out)
-    IMPLICIT NONE
+        IMPLICIT NONE
         INTEGER :: n_i
         INTEGER :: out
 
         out = INT(LOG10(REAL(n_i))) + 1
         RETURN
     END FUNCTION int_len_i
+
     FUNCTION int_len_i32(n_i32) RESULT(out)
-    IMPLICIT NONE
+        IMPLICIT NONE
         INTEGER, PARAMETER :: I32 = selected_int_kind(32)
         INTEGER(KIND=I32) :: n_i32
         INTEGER :: out
@@ -32,7 +33,7 @@ CONTAINS
     END FUNCTION
 
     FUNCTION arr_to_str(arr) RESULT(out)
-    IMPLICIT NONE
+        IMPLICIT NONE
         CHARACTER(LEN=1), ALLOCATABLE :: arr(:)
         CHARACTER(LEN=:), ALLOCATABLE :: out
         INTEGER :: i, arr_len
@@ -48,7 +49,7 @@ CONTAINS
     END FUNCTION arr_to_str
 
     FUNCTION str_to_arr(str) RESULT(out)
-    IMPLICIT NONE
+        IMPLICIT NONE
         CHARACTER(LEN=:), ALLOCATABLE :: str
         CHARACTER(LEN=1), ALLOCATABLE :: out(:)
         INTEGER :: i, str_len
@@ -64,8 +65,8 @@ CONTAINS
     END FUNCTION str_to_arr
 
     FUNCTION is_palindromic_i(n) RESULT(out)
-    IMPLICIT NONE
-    INTEGER :: i, j
+        IMPLICIT NONE
+        INTEGER :: i, j
         INTEGER :: n
         LOGICAL :: out
         INTEGER :: n_len, n_mid

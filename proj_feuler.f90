@@ -27,6 +27,7 @@ PROGRAM proj_feuler
     ! CALL solve_0005()
     CALL solve_0006()
     CALL solve_0007()
+    CALL solve_0008()
 
     CALL dev()
 CONTAINS
