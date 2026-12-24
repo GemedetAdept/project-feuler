@@ -2,11 +2,15 @@ MODULE string_utils
     USE math_utils
     IMPLICIT NONE
     PUBLIC :: int_len, is_palindromic, &
-        arr_to_str, str_to_arr
+        arr_to_str, str_to_arr, str_to_int
 
     INTERFACE int_len
         PROCEDURE int_len_i, int_len_i32
     END INTERFACE
+
+    INTERFACE str_to_int
+        PROCEDURE str_to_i, str_to_i32
+    END INTERFACE str_to_int
 
     INTERFACE is_palindromic
         PROCEDURE is_palindromic_i
@@ -63,6 +67,40 @@ CONTAINS
 
         RETURN
     END FUNCTION str_to_arr
+
+    FUNCTION str_to_i(str, kind_i8) RESULT(out)
+        IMPLICIT NONE
+        INTEGER, PARAMETER :: I8 = selected_int_kind(8)
+
+        CHARACTER(LEN=:), ALLOCATABLE :: str
+        INTEGER(KIND=I8) :: kind_i8
+        INTEGER(KIND=I8) :: out
+
+        READ(str, "(I10)") out
+        IF (KIND(kind_i8) .EQ. KIND(out)) THEN
+            RETURN
+        ELSE
+            out = -1
+            RETURN
+        END IF
+    END FUNCTION str_to_i
+
+    FUNCTION str_to_i32(str, kind_i32) RESULT(out)
+        IMPLICIT NONE
+        INTEGER, PARAMETER :: I32 = selected_int_kind(32)
+
+        CHARACTER(LEN=:), ALLOCATABLE :: str
+        INTEGER(KIND=I32) :: kind_i32
+        INTEGER(KIND=I32) :: out
+
+        READ(str, "(I39)") out
+        IF (KIND(kind_i32) .EQ. KIND(out)) THEN
+            RETURN
+        ELSE
+            out = -1_i32
+            RETURN
+        END IF
+    END FUNCTION str_to_i32
 
     FUNCTION is_palindromic_i(n) RESULT(out)
         IMPLICIT NONE

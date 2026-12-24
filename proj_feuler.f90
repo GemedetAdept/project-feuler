@@ -33,10 +33,23 @@ PROGRAM proj_feuler
 CONTAINS
 SUBROUTINE dev()
 IMPLICIT NONE
-    ! INTEGER, PARAMETER :: I32 = selected_int_kind(32)
-    ! INTEGER(KIND=I32) :: i, min, max
+    INTEGER, PARAMETER :: I = selected_int_kind(8)
+    INTEGER, PARAMETER :: I32 = selected_int_kind(32)
+    INTEGER(KIND=I) :: out_i
+    INTEGER(KIND=I32) :: out_i32
+    CHARACTER(LEN=:), ALLOCATABLE :: in_i
+    CHARACTER(LEN=:), ALLOCATABLE :: in_i32
 
-    ! This ratio approaches and reaches 0.75 for some reason
-    ! WRITE(*,"(I0, A3, I0, A3, F0.3)") sum2, " / ", sum1, " = ", (REAL(sum2)/REAL(sum1))
+! It's clear from this that I did *not* fully read what selected_int_kind(x) did at first, and now I need to go through and rename
+! stuff, since the actual maximum value is an (x*4)-bit integer.
+
+    in_i = "2147483647" ! (2^31)-1
+    in_i32 = "170141183460469231731687303715884105727" ! (2^127)-1
+
+    out_i = str_to_i(in_i, 0)
+    out_i32 = str_to_i32(in_i32, 0_i32)
+
+    WRITE(*,"(I10)") out_i
+    WRITE(*,"(I39)") out_i32
 END SUBROUTINE dev
 END PROGRAM proj_feuler
