@@ -132,9 +132,6 @@ CONTAINS
     ! Note: for anyone who somehow decides to look through this, the reason there's so many reworks and long gaps between commits
     !       is that I'm working through these on paper as edification and trying to work the problem before resorting to looking
     !       for established algorithms and theories
-    ! 
-    ! This implementation requires a sorted range of values, but given that the problem provides the range [1,20] as an input,
-    ! we can simply generate the range. For other implementations, a sorting step is needed.
     SUBROUTINE solve_0005()
     IMPLICIT NONE
     INTEGER, PARAMETER :: I32 = selected_int_kind(32)
