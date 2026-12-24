@@ -186,4 +186,33 @@ CONTAINS
         WRITE(*,"(A4, A11, I0)") "", "Solution = ", out
         CALL print_elapsed(clock)
     END SUBROUTINE solve_0005
+
+    SUBROUTINE solve_0006()
+    IMPLICIT NONE
+        INTEGER :: i
+        INTEGER :: min, max, sum1, sum2
+        INTEGER :: out
+    INTEGER, DIMENSION(8) :: clock
+    CALL DATE_AND_TIME(VALUES=clock)
+
+        min = 1
+        max = 100
+
+        sum1 = 0
+        DO i=min, max
+            sum1 = sum1 + (i**2)
+        END DO
+
+        sum2 = 0
+        DO i=min, max
+            sum2 = sum2 + i
+        END DO
+        sum2 = sum2**2
+
+        out = sum2 - sum1
+
+        WRITE(*,"(A38)") "|Problem #0006: Sum Square Differences"
+        WRITE(*,"(A4, A11, I0)") "", "Solution = ", out
+        CALL print_elapsed(clock)
+    END SUBROUTINE solve_0006
 END MODULE solve

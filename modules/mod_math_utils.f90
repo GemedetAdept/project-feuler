@@ -28,7 +28,7 @@ MODULE math_utils
     END INTERFACE get_factor_pairs
 CONTAINS
     FUNCTION is_prime_i(n) RESULT(out)
-    IMPLICIT NONE
+        IMPLICIT NONE
         INTEGER :: n
         LOGICAL :: out
         INTEGER :: i
@@ -47,7 +47,7 @@ CONTAINS
     END FUNCTION is_prime_i
 
     FUNCTION is_prime_i32(n) RESULT(out)
-    IMPLICIT NONE
+        IMPLICIT NONE
         INTEGER, PARAMETER :: I32 = selected_int_kind(32)
         INTEGER(KIND=I32) :: i
         INTEGER(KIND=I32) :: n
@@ -66,8 +66,21 @@ CONTAINS
         RETURN
     END FUNCTION is_prime_i32
 
+    FUNCTION get_nth_digit_i(x, n) RESULT(out)
+        IMPLICIT NONE
+        INTEGER :: x
+        INTEGER :: n
+        INTEGER :: out
+
+        ! TODO : out of bounds check
+
+        out = INT(MOD(x, 10**n) / 10**(n-1))
+        RETURN
+    END FUNCTION get_nth_digit_i
+
+! == Factors and Divisors ==
     FUNCTION get_prime_factors_i(n) RESULT(out)
-    IMPLICIT NONE
+        IMPLICIT NONE
         INTEGER :: n
         INTEGER, ALLOCATABLE :: out(:)
         INTEGER :: k, max, val
@@ -105,7 +118,7 @@ CONTAINS
     END FUNCTION get_prime_factors_i
 
     FUNCTION get_prime_factors_i32(n) RESULT(out)
-    IMPLICIT NONE
+        IMPLICIT NONE
         INTEGER, PARAMETER :: I32 = selected_int_kind(32)
         INTEGER(KIND=I32) :: n
         INTEGER(KIND=I32) :: k, max, val
@@ -141,20 +154,8 @@ CONTAINS
         RETURN 
     END FUNCTION get_prime_factors_i32
 
-    FUNCTION get_nth_digit_i(x, n) RESULT(out)
-    IMPLICIT NONE
-        INTEGER :: x
-        INTEGER :: n
-        INTEGER :: out
-
-        ! TODO : out of bounds check
-
-        out = INT(MOD(x, 10**n) / 10**(n-1))
-        RETURN
-    END FUNCTION get_nth_digit_i
-
     FUNCTION check_has_factors_i(n, factors) RESULT(out_bool)
-    IMPLICIT NONE
+        IMPLICIT NONE
         INTEGER :: i
         INTEGER :: n
         INTEGER, ALLOCATABLE :: factors(:)
@@ -172,7 +173,7 @@ CONTAINS
     END FUNCTION check_has_factors_i
 
     FUNCTION check_has_factors_i32(n_i32, factors) RESULT(out_bool)
-    IMPLICIT NONE
+        IMPLICIT NONE
         INTEGER, PARAMETER :: I32 = selected_int_kind(32)
         INTEGER :: i
         INTEGER(KIND=I32) :: n_i32
@@ -191,7 +192,7 @@ CONTAINS
     END FUNCTION check_has_factors_i32
 
     FUNCTION get_factors_i(n) RESULT(out_arr)
-    IMPLICIT NONE
+        IMPLICIT NONE
         INTEGER :: i
         INTEGER :: n
         INTEGER, ALLOCATABLE :: out_arr(:)
@@ -210,7 +211,7 @@ CONTAINS
     END FUNCTION get_factors_i
 
     FUNCTION get_factors_i32(n) RESULT(out_arr)
-    IMPLICIT NONE
+        IMPLICIT NONE
         INTEGER, PARAMETER :: I32 = selected_int_kind(32)
         INTEGER(KIND=I32) :: i
         INTEGER(KIND=I32) :: n
@@ -230,7 +231,7 @@ CONTAINS
     END FUNCTION get_factors_i32
 
     FUNCTION get_factor_pairs_i(n) RESULT(out_arr)
-    IMPLICIT NONE
+        IMPLICIT NONE
         INTEGER :: i
         INTEGER :: n
         INTEGER, ALLOCATABLE :: out_arr(:), pair_arr(:)
@@ -253,7 +254,7 @@ CONTAINS
     END FUNCTION get_factor_pairs_i
 
     FUNCTION get_factor_pairs_i32(n) RESULT(out_arr)
-    IMPLICIT NONE
+        IMPLICIT NONE
         INTEGER, PARAMETER :: I32 = selected_int_kind(32)
         INTEGER(KIND=I32) :: i
         INTEGER(KIND=I32) :: n
@@ -276,4 +277,5 @@ CONTAINS
     END FUNCTION get_factor_pairs_i32
     
 ! == Iterated Binary Operations ==
+
 END MODULE math_utils
