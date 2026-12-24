@@ -138,10 +138,10 @@ CONTAINS
     SUBROUTINE solve_0005()
     IMPLICIT NONE
     INTEGER, PARAMETER :: I32 = selected_int_kind(32)
-        INTEGER(KIND=I32) :: i, j
+        INTEGER(KIND=I32) :: i
         INTEGER(KIND=I32) :: min, max
         INTEGER(KIND=I32), ALLOCATABLE :: divisors(:), factors(:), factorization(:)
-        INTEGER(KIND=I32) :: out, lowest
+        INTEGER(KIND=I32) :: out
 
     INTEGER, DIMENSION(8) :: clock
     CALL DATE_AND_TIME(VALUES=clock)
