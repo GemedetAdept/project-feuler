@@ -63,10 +63,10 @@ CONTAINS
     ! Notes: I'm glad to have the prime functions now, but man was I overcomplicating this one by trying to check for primes first
     SUBROUTINE solve_0003()
     IMPLICIT NONE
-    INTEGER, PARAMETER :: I32 = selected_int_kind(32)
-        INTEGER(KIND=I32) :: i = 1_i32
-        INTEGER(KIND=I32) :: n = 600851475143_i32
-        INTEGER(KIND=I32) :: out = 0_i32
+    INTEGER, PARAMETER :: I128 = selected_int_kind(32)
+        INTEGER(KIND=I128) :: i = 1_i128
+        INTEGER(KIND=I128) :: n = 600851475143_i128
+        INTEGER(KIND=I128) :: out = 0_i128
     
     INTEGER, DIMENSION(8) :: clock
     CALL DATE_AND_TIME(VALUES=clock)
@@ -134,18 +134,18 @@ CONTAINS
     !       for established algorithms and theories
     SUBROUTINE solve_0005()
     IMPLICIT NONE
-    INTEGER, PARAMETER :: I32 = selected_int_kind(32)
-        INTEGER(KIND=I32) :: i
-        INTEGER(KIND=I32) :: min, max
-        INTEGER(KIND=I32), ALLOCATABLE :: divisors(:), factors(:), factorization(:)
-        INTEGER(KIND=I32) :: out
+    INTEGER, PARAMETER :: I128 = selected_int_kind(32)
+        INTEGER(KIND=I128) :: i
+        INTEGER(KIND=I128) :: min, max
+        INTEGER(KIND=I128), ALLOCATABLE :: divisors(:), factors(:), factorization(:)
+        INTEGER(KIND=I128) :: out
 
     INTEGER, DIMENSION(8) :: clock
     CALL DATE_AND_TIME(VALUES=clock)
         
-        min = 1_i32
-        max = 20_i32
-        divisors = fill_range_i32(min, max)
+        min = 1_i128
+        max = 20_i128
+        divisors = fill_range_i128(min, max)
 
         DO i=1, SIZE(divisors)
             CALL arr_append(factors, get_prime_factors(divisors(i)))
@@ -234,12 +234,12 @@ CONTAINS
 ! Problem #0008 : Largest Product in a Series
     SUBROUTINE solve_0008()
     IMPLICIT NONE
-    INTEGER, PARAMETER :: I32 = selected_int_kind(32)
+    INTEGER, PARAMETER :: I128 = selected_int_kind(32)
         INTEGER :: i, j
-        INTEGER(KIND=I32) :: out
+        INTEGER(KIND=I128) :: out
         CHARACTER(LEN=:), ALLOCATABLE :: in_char
         INTEGER :: digit, max_digit, index, max_len
-        INTEGER(KIND=I32) :: product, max_product
+        INTEGER(KIND=I128) :: product, max_product
     INTEGER, DIMENSION(8) :: clock
     CALL DATE_AND_TIME(VALUES=clock)
 
@@ -256,7 +256,7 @@ CONTAINS
 
         
 
-        out = 0_i32
+        out = 0_i128
         WRITE(*,"(A43)") "|Problem #0008: Largest Product in a Series"
         WRITE(*,"(A4, A11, I0)") "", "Solution = ", out
         CALL print_elapsed(clock)

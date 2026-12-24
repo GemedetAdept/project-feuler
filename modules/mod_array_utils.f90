@@ -3,24 +3,24 @@ MODULE array_utils
     PUBLIC :: arr_append, arr_trim_lead, arr_reverse, fill_range, is_in_arr, arr_fill
 
     INTERFACE arr_append
-        PROCEDURE arr_append_i, arr_append_i32, arr_append_bool, &
-                    arr_append_arr_i, arr_append_arr_i32
+        PROCEDURE arr_append_i, arr_append_i128, arr_append_bool, &
+                    arr_append_arr_i, arr_append_arr_i128
     END INTERFACE arr_append
 
     INTERFACE arr_trim_lead
-        PROCEDURE arr_trim_lead_i, arr_trim_lead_i32
+        PROCEDURE arr_trim_lead_i, arr_trim_lead_i128
     END INTERFACE arr_trim_lead
 
     INTERFACE arr_reverse
-        PROCEDURE arr_reverse_i, arr_reverse_i32
+        PROCEDURE arr_reverse_i, arr_reverse_i128
     END INTERFACE
 
     INTERFACE fill_range
-        PROCEDURE fill_range_i, fill_range_i32
+        PROCEDURE fill_range_i, fill_range_i128
     END INTERFACE fill_range
     
     INTERFACE is_in_arr
-        PROCEDURE is_in_arr_i, is_in_arr_i32
+        PROCEDURE is_in_arr_i, is_in_arr_i128
     END INTERFACE is_in_arr
 
     INTERFACE arr_fill
@@ -46,12 +46,12 @@ CONTAINS
         DEALLOCATE(tmp)
     END SUBROUTINE arr_append_i
 
-    SUBROUTINE arr_append_i32(arr, n)
+    SUBROUTINE arr_append_i128(arr, n)
     IMPLICIT NONE
-        INTEGER, PARAMETER :: I32 = selected_int_kind(32)
-        INTEGER(KIND=I32), ALLOCATABLE :: arr(:)
-        INTEGER(KIND=I32), ALLOCATABLE :: tmp(:)
-        INTEGER(KIND=I32) :: n
+        INTEGER, PARAMETER :: I128 = selected_int_kind(32)
+        INTEGER(KIND=I128), ALLOCATABLE :: arr(:)
+        INTEGER(KIND=I128), ALLOCATABLE :: tmp(:)
+        INTEGER(KIND=I128) :: n
 
         IF (.NOT. ALLOCATED(arr)) ALLOCATE(arr(0))
 
@@ -63,7 +63,7 @@ CONTAINS
         ALLOCATE(arr(SIZE(tmp)))
         arr(:) = tmp(:)
         DEALLOCATE(tmp)
-    END SUBROUTINE arr_append_i32
+    END SUBROUTINE arr_append_i128
 
     SUBROUTINE arr_append_bool(arr, n)
     IMPLICIT NONE
@@ -94,17 +94,17 @@ CONTAINS
         END DO
     END SUBROUTINE arr_append_arr_i
 
-    SUBROUTINE arr_append_arr_i32(arr_1, arr_2)
+    SUBROUTINE arr_append_arr_i128(arr_1, arr_2)
     IMPLICIT NONE
-        INTEGER, PARAMETER :: I32 = selected_int_kind(32)
-        INTEGER(KIND=I32) :: i
-        INTEGER(KIND=I32), ALLOCATABLE :: arr_1(:)
-        INTEGER(KIND=I32), ALLOCATABLE :: arr_2(:)
+        INTEGER, PARAMETER :: I128 = selected_int_kind(32)
+        INTEGER(KIND=I128) :: i
+        INTEGER(KIND=I128), ALLOCATABLE :: arr_1(:)
+        INTEGER(KIND=I128), ALLOCATABLE :: arr_2(:)
 
         DO i=1, SIZE(arr_2)
-            CALL arr_append_i32(arr_1, arr_2(i))
+            CALL arr_append_i128(arr_1, arr_2(i))
         END DO
-    END SUBROUTINE arr_append_arr_i32
+    END SUBROUTINE arr_append_arr_i128
 
 ! == Array Trimming ==
     SUBROUTINE arr_trim_lead_i(arr, n)
@@ -124,12 +124,12 @@ CONTAINS
         RETURN
     END SUBROUTINE arr_trim_lead_i
 
-    SUBROUTINE arr_trim_lead_i32(arr, n)
+    SUBROUTINE arr_trim_lead_i128(arr, n)
     IMPLICIT NONE
-        INTEGER, PARAMETER :: I32 = selected_int_kind(32)
-        INTEGER(KIND=I32), ALLOCATABLE :: arr(:)
-        INTEGER(KIND=I32), ALLOCATABLE :: tmp(:)
-        INTEGER(KIND=I32) :: n
+        INTEGER, PARAMETER :: I128 = selected_int_kind(32)
+        INTEGER(KIND=I128), ALLOCATABLE :: arr(:)
+        INTEGER(KIND=I128), ALLOCATABLE :: tmp(:)
+        INTEGER(KIND=I128) :: n
         
         ALLOCATE(tmp(SIZE(arr-n)))
         tmp = arr(n+1:)
@@ -140,7 +140,7 @@ CONTAINS
         DEALLOCATE(tmp)
 
         RETURN
-    END SUBROUTINE arr_trim_lead_i32
+    END SUBROUTINE arr_trim_lead_i128
 
 ! == Array Element Filling ==
     FUNCTION fill_range_i(min, max) RESULT(out_arr)
@@ -159,22 +159,22 @@ CONTAINS
         RETURN
     END FUNCTION fill_range_i
 
-    FUNCTION fill_range_i32(min_i32, max_i32) RESULT(out_arr)
+    FUNCTION fill_range_i128(min_i128, max_i128) RESULT(out_arr)
     IMPLICIT NONE
-        INTEGER, PARAMETER :: I32 = selected_int_kind(32)
-        INTEGER(KIND=I32) :: i
-        INTEGER(KIND=I32) :: min_i32, max_i32, size
-        INTEGER(KIND=I32), ALLOCATABLE :: out_arr(:)
+        INTEGER, PARAMETER :: I128 = selected_int_kind(32)
+        INTEGER(KIND=I128) :: i
+        INTEGER(KIND=I128) :: min_i128, max_i128, size
+        INTEGER(KIND=I128), ALLOCATABLE :: out_arr(:)
 
-        size = (max_i32 - min_i32) + 1
+        size = (max_i128 - min_i128) + 1
         ALLOCATE(out_arr(size))
 
         DO i=1, size
-            out_arr(i) = min_i32 + (i-1)
+            out_arr(i) = min_i128 + (i-1)
         END DO
 
         RETURN
-    END FUNCTION fill_range_i32
+    END FUNCTION fill_range_i128
 
     SUBROUTINE arr_fill_bool(arr, bool)
     IMPLICIT NONE
@@ -205,11 +205,11 @@ CONTAINS
         RETURN
     END FUNCTION is_in_arr_i
 
-    FUNCTION is_in_arr_i32(n, arr) RESULT(out_bool)
-    INTEGER, PARAMETER :: I32 = selected_int_kind(32)
-        INTEGER(KIND=I32) :: i
-        INTEGER(KIND=I32) :: n
-        INTEGER(KIND=I32), ALLOCATABLE :: arr(:)
+    FUNCTION is_in_arr_i128(n, arr) RESULT(out_bool)
+    INTEGER, PARAMETER :: I128 = selected_int_kind(32)
+        INTEGER(KIND=I128) :: i
+        INTEGER(KIND=I128) :: n
+        INTEGER(KIND=I128), ALLOCATABLE :: arr(:)
         LOGICAL :: out_bool
 
         out_bool = .FALSE.
@@ -221,7 +221,7 @@ CONTAINS
         END DO
 
         RETURN
-    END FUNCTION is_in_arr_i32
+    END FUNCTION is_in_arr_i128
 ! == Misc. Array Utilities ==
     SUBROUTINE arr_reverse_i(arr)
     IMPLICIT NONE
@@ -239,12 +239,12 @@ CONTAINS
         arr = tmp
     END SUBROUTINE arr_reverse_i
 
-    SUBROUTINE arr_reverse_i32(arr)
+    SUBROUTINE arr_reverse_i128(arr)
     IMPLICIT NONE
-        INTEGER, PARAMETER :: I32 = selected_int_kind(32)
-        INTEGER(KIND=I32) :: i, max
-        INTEGER(KIND=I32), ALLOCATABLE :: arr(:)
-        INTEGER(KIND=I32), ALLOCATABLE :: tmp(:)
+        INTEGER, PARAMETER :: I128 = selected_int_kind(32)
+        INTEGER(KIND=I128) :: i, max
+        INTEGER(KIND=I128), ALLOCATABLE :: arr(:)
+        INTEGER(KIND=I128), ALLOCATABLE :: tmp(:)
 
         max = SIZE(arr)
         ALLOCATE(tmp(max))
@@ -254,5 +254,5 @@ CONTAINS
         END DO
 
         arr = tmp
-    END SUBROUTINE arr_reverse_i32
+    END SUBROUTINE arr_reverse_i128
 END MODULE array_utils

@@ -5,11 +5,11 @@ MODULE string_utils
         arr_to_str, str_to_arr, str_to_int
 
     INTERFACE int_len
-        PROCEDURE int_len_i, int_len_i32
+        PROCEDURE int_len_i, int_len_i128
     END INTERFACE
 
     INTERFACE str_to_int
-        PROCEDURE str_to_i, str_to_i32
+        PROCEDURE str_to_i32, str_to_i128
     END INTERFACE str_to_int
 
     INTERFACE is_palindromic
@@ -26,13 +26,13 @@ CONTAINS
         RETURN
     END FUNCTION int_len_i
 
-    FUNCTION int_len_i32(n_i32) RESULT(out)
+    FUNCTION int_len_i128(n_i128) RESULT(out)
         IMPLICIT NONE
-        INTEGER, PARAMETER :: I32 = selected_int_kind(32)
-        INTEGER(KIND=I32) :: n_i32
+        INTEGER, PARAMETER :: I128 = selected_int_kind(32)
+        INTEGER(KIND=I128) :: n_i128
         INTEGER :: out
 
-        out = INT(LOG10(REAL(n_i32))) + 1
+        out = INT(LOG10(REAL(n_i128))) + 1
         RETURN
     END FUNCTION
 
@@ -68,39 +68,39 @@ CONTAINS
         RETURN
     END FUNCTION str_to_arr
 
-    FUNCTION str_to_i(str, kind_i8) RESULT(out)
-        IMPLICIT NONE
-        INTEGER, PARAMETER :: I8 = selected_int_kind(8)
-
-        CHARACTER(LEN=:), ALLOCATABLE :: str
-        INTEGER(KIND=I8) :: kind_i8
-        INTEGER(KIND=I8) :: out
-
-        READ(str, "(I10)") out
-        IF (KIND(kind_i8) .EQ. KIND(out)) THEN
-            RETURN
-        ELSE
-            out = -1
-            RETURN
-        END IF
-    END FUNCTION str_to_i
-
     FUNCTION str_to_i32(str, kind_i32) RESULT(out)
         IMPLICIT NONE
-        INTEGER, PARAMETER :: I32 = selected_int_kind(32)
+        INTEGER, PARAMETER :: I32 = selected_int_kind(8)
 
         CHARACTER(LEN=:), ALLOCATABLE :: str
         INTEGER(KIND=I32) :: kind_i32
         INTEGER(KIND=I32) :: out
 
-        READ(str, "(I39)") out
+        READ(str, "(I10)") out
         IF (KIND(kind_i32) .EQ. KIND(out)) THEN
             RETURN
         ELSE
-            out = -1_i32
+            out = -1
             RETURN
         END IF
     END FUNCTION str_to_i32
+
+    FUNCTION str_to_i128(str, kind_i128) RESULT(out)
+        IMPLICIT NONE
+        INTEGER, PARAMETER :: I128 = selected_int_kind(32)
+
+        CHARACTER(LEN=:), ALLOCATABLE :: str
+        INTEGER(KIND=I128) :: kind_i128
+        INTEGER(KIND=I128) :: out
+
+        READ(str, "(I39)") out
+        IF (KIND(kind_i128) .EQ. KIND(out)) THEN
+            RETURN
+        ELSE
+            out = -1_i128
+            RETURN
+        END IF
+    END FUNCTION str_to_i128
 
     FUNCTION is_palindromic_i(n) RESULT(out)
         IMPLICIT NONE

@@ -18,8 +18,8 @@ PROGRAM proj_feuler
     INTEGER, DIMENSION(8) :: clock
     CALL DATE_AND_TIME(VALUES=clock)
 
-! NOTE: The I32 prime factors function has been updated for problem #0005, but the other versions need updating too
-    WRITE(*,"(/,A32,/)") "== Project Feuler - 0004/1020 =="
+! NOTE: The I128 prime factors function has been updated for problem #0005, but the other versions need updating too
+    WRITE(*,"(/,A32,/)") "== Project Feuler - 0007/1024 =="
     CALL solve_0001()
     CALL solve_0002()
     CALL solve_0003()
@@ -33,23 +33,20 @@ PROGRAM proj_feuler
 CONTAINS
 SUBROUTINE dev()
 IMPLICIT NONE
-    INTEGER, PARAMETER :: I = selected_int_kind(8)
-    INTEGER, PARAMETER :: I32 = selected_int_kind(32)
-    INTEGER(KIND=I) :: out_i
-    INTEGER(KIND=I32) :: out_i32
+    INTEGER, PARAMETER :: I32 = selected_int_kind(8)
+    INTEGER, PARAMETER :: I128 = selected_int_kind(32)
+    INTEGER(KIND=I32) :: out_i
+    INTEGER(KIND=I128) :: out_i128
     CHARACTER(LEN=:), ALLOCATABLE :: in_i
-    CHARACTER(LEN=:), ALLOCATABLE :: in_i32
-
-! It's clear from this that I did *not* fully read what selected_int_kind(x) did at first, and now I need to go through and rename
-! stuff, since the actual maximum value is an (x*4)-bit integer.
+    CHARACTER(LEN=:), ALLOCATABLE :: in_i128
 
     in_i = "2147483647" ! (2^31)-1
-    in_i32 = "170141183460469231731687303715884105727" ! (2^127)-1
+    in_i128 = "170141183460469231731687303715884105727" ! (2^127)-1
 
-    out_i = str_to_i(in_i, 0)
-    out_i32 = str_to_i32(in_i32, 0_i32)
+    out_i = str_to_i32(in_i, 0)
+    out_i128 = str_to_i128(in_i128, 0_i128)
 
     WRITE(*,"(I10)") out_i
-    WRITE(*,"(I39)") out_i32
+    WRITE(*,"(I39)") out_i128
 END SUBROUTINE dev
 END PROGRAM proj_feuler

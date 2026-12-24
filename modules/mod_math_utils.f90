@@ -4,15 +4,15 @@ MODULE math_utils
     PUBLIC :: is_prime, get_prime_factors, get_nth_prime, get_nth_digit, check_has_factors, get_factors, get_factor_pairs
 
     INTERFACE is_prime
-        PROCEDURE is_prime_i, is_prime_i32
+        PROCEDURE is_prime_i, is_prime_i128
     END INTERFACE is_prime
 
     INTERFACE get_prime_factors
-        PROCEDURE get_prime_factors_i, get_prime_factors_i32
+        PROCEDURE get_prime_factors_i, get_prime_factors_i128
     END INTERFACE get_prime_factors
 
     INTERFACE get_nth_prime
-        PROCEDURE get_nth_prime_i, get_nth_prime_i32
+        PROCEDURE get_nth_prime_i, get_nth_prime_i128
     END INTERFACE
 
     INTERFACE get_nth_digit
@@ -20,15 +20,15 @@ MODULE math_utils
     END INTERFACE get_nth_digit
 
     INTERFACE check_has_factors
-        PROCEDURE check_has_factors_i, check_has_factors_i32
+        PROCEDURE check_has_factors_i, check_has_factors_i128
     END INTERFACE check_has_factors
 
     INTERFACE get_factors
-        PROCEDURE get_factors_i, get_factors_i32
+        PROCEDURE get_factors_i, get_factors_i128
     END INTERFACE get_factors
 
     INTERFACE get_factor_pairs
-        PROCEDURE get_factor_pairs_i, get_factor_pairs_i32
+        PROCEDURE get_factor_pairs_i, get_factor_pairs_i128
     END INTERFACE get_factor_pairs
 CONTAINS
 ! == Primes ==
@@ -51,12 +51,12 @@ CONTAINS
         RETURN
     END FUNCTION is_prime_i
 
-    FUNCTION is_prime_i32(n) RESULT(out)
+    FUNCTION is_prime_i128(n) RESULT(out)
         IMPLICIT NONE
-        INTEGER, PARAMETER :: I32 = selected_int_kind(32)
-        INTEGER(KIND=I32) :: i
-        INTEGER(KIND=I32) :: n
-        LOGICAL(KIND=I32) :: out
+        INTEGER, PARAMETER :: I128 = selected_int_kind(32)
+        INTEGER(KIND=I128) :: i
+        INTEGER(KIND=I128) :: n
+        LOGICAL(KIND=I128) :: out
 
         i = 2
         out = .FALSE.
@@ -69,7 +69,7 @@ CONTAINS
 
         out = .TRUE.
         RETURN
-    END FUNCTION is_prime_i32
+    END FUNCTION is_prime_i128
 
     FUNCTION get_nth_prime_i(n) RESULT(out)
     IMPLICIT NONE
@@ -93,28 +93,28 @@ CONTAINS
         RETURN
     END FUNCTION get_nth_prime_i
 
-    FUNCTION get_nth_prime_i32(n) RESULT(out)
+    FUNCTION get_nth_prime_i128(n) RESULT(out)
     IMPLICIT NONE
-        INTEGER, PARAMETER :: I32 = selected_int_kind(32)
-        INTEGER(KIND=I32) :: n
-        INTEGER(KIND=I32) :: out
-        INTEGER(KIND=I32) :: i, k
+        INTEGER, PARAMETER :: I128 = selected_int_kind(32)
+        INTEGER(KIND=I128) :: n
+        INTEGER(KIND=I128) :: out
+        INTEGER(KIND=I128) :: i, k
 
-        IF (n .EQ. 1_i32) THEN
-            out = 2_i32
+        IF (n .EQ. 1_i128) THEN
+            out = 2_i128
             RETURN
         END IF
 
-        k = 1_i32
-        i = 1_i32
+        k = 1_i128
+        i = 1_i128
         DO WHILE (k .LT. n)
-            i = i+2_i32
-            IF (is_prime_i32(i)) k = k+1_i32
+            i = i+2_i128
+            IF (is_prime_i128(i)) k = k+1_i128
         END DO
 
         out = i
         RETURN
-    END FUNCTION get_nth_prime_i32
+    END FUNCTION get_nth_prime_i128
 ! == Factors and Divisors ==
     FUNCTION get_prime_factors_i(n) RESULT(out)
         IMPLICIT NONE
@@ -154,12 +154,12 @@ CONTAINS
         RETURN 
     END FUNCTION get_prime_factors_i
 
-    FUNCTION get_prime_factors_i32(n) RESULT(out)
+    FUNCTION get_prime_factors_i128(n) RESULT(out)
         IMPLICIT NONE
-        INTEGER, PARAMETER :: I32 = selected_int_kind(32)
-        INTEGER(KIND=I32) :: n
-        INTEGER(KIND=I32) :: k, max, val
-        INTEGER(KIND=I32), ALLOCATABLE :: out(:)
+        INTEGER, PARAMETER :: I128 = selected_int_kind(32)
+        INTEGER(KIND=I128) :: n
+        INTEGER(KIND=I128) :: k, max, val
+        INTEGER(KIND=I128), ALLOCATABLE :: out(:)
 
         ALLOCATE(out(0))
 
@@ -168,11 +168,11 @@ CONTAINS
             RETURN
         END IF
 
-        IF (MOD(n, 2_i32) .EQ. 0) CALL arr_append(out, 2_i32)
-        IF (MOD(n, 3_i32) .EQ. 0) CALL arr_append(out, 3_i32)
+        IF (MOD(n, 2_i128) .EQ. 0) CALL arr_append(out, 2_i128)
+        IF (MOD(n, 3_i128) .EQ. 0) CALL arr_append(out, 3_i128)
 
-        k = 1_i32
-        max = (n/6_i32)
+        k = 1_i128
+        max = (n/6_i128)
         DO WHILE (k .LE. max)
 
             val = (6*k)-1
@@ -189,7 +189,7 @@ CONTAINS
         END DO
 
         RETURN 
-    END FUNCTION get_prime_factors_i32
+    END FUNCTION get_prime_factors_i128
 
     FUNCTION check_has_factors_i(n, factors) RESULT(out_bool)
         IMPLICIT NONE
@@ -209,24 +209,24 @@ CONTAINS
         RETURN
     END FUNCTION check_has_factors_i
 
-    FUNCTION check_has_factors_i32(n_i32, factors) RESULT(out_bool)
+    FUNCTION check_has_factors_i128(n_i128, factors) RESULT(out_bool)
         IMPLICIT NONE
-        INTEGER, PARAMETER :: I32 = selected_int_kind(32)
+        INTEGER, PARAMETER :: I128 = selected_int_kind(32)
         INTEGER :: i
-        INTEGER(KIND=I32) :: n_i32
-        INTEGER(KIND=I32), ALLOCATABLE :: factors(:)
+        INTEGER(KIND=I128) :: n_i128
+        INTEGER(KIND=I128), ALLOCATABLE :: factors(:)
         LOGICAL :: out_bool
 
         out_bool = .TRUE.
         DO i=1, SIZE(factors)
-            IF (MOD(n_i32, factors(i)) .NE. 0) THEN
+            IF (MOD(n_i128, factors(i)) .NE. 0) THEN
                 out_bool = .FALSE.
                 RETURN
             END IF
         END DO
 
         RETURN
-    END FUNCTION check_has_factors_i32
+    END FUNCTION check_has_factors_i128
 
     FUNCTION get_factors_i(n) RESULT(out_arr)
         IMPLICIT NONE
@@ -247,12 +247,12 @@ CONTAINS
         RETURN
     END FUNCTION get_factors_i
 
-    FUNCTION get_factors_i32(n) RESULT(out_arr)
+    FUNCTION get_factors_i128(n) RESULT(out_arr)
         IMPLICIT NONE
-        INTEGER, PARAMETER :: I32 = selected_int_kind(32)
-        INTEGER(KIND=I32) :: i
-        INTEGER(KIND=I32) :: n
-        INTEGER(KIND=I32), ALLOCATABLE :: out_arr(:)
+        INTEGER, PARAMETER :: I128 = selected_int_kind(32)
+        INTEGER(KIND=I128) :: i
+        INTEGER(KIND=I128) :: n
+        INTEGER(KIND=I128), ALLOCATABLE :: out_arr(:)
         REAL :: sqrt_n
 
         sqrt_n = SQRT(REAL(n))
@@ -265,7 +265,7 @@ CONTAINS
         END DO
 
         RETURN
-    END FUNCTION get_factors_i32
+    END FUNCTION get_factors_i128
 
     FUNCTION get_factor_pairs_i(n) RESULT(out_arr)
         IMPLICIT NONE
@@ -290,12 +290,12 @@ CONTAINS
         RETURN
     END FUNCTION get_factor_pairs_i
 
-    FUNCTION get_factor_pairs_i32(n) RESULT(out_arr)
+    FUNCTION get_factor_pairs_i128(n) RESULT(out_arr)
         IMPLICIT NONE
-        INTEGER, PARAMETER :: I32 = selected_int_kind(32)
-        INTEGER(KIND=I32) :: i
-        INTEGER(KIND=I32) :: n
-        INTEGER(KIND=I32), ALLOCATABLE :: out_arr(:), pair_arr(:)
+        INTEGER, PARAMETER :: I128 = selected_int_kind(32)
+        INTEGER(KIND=I128) :: i
+        INTEGER(KIND=I128) :: n
+        INTEGER(KIND=I128), ALLOCATABLE :: out_arr(:), pair_arr(:)
         REAL :: sqrt_n
 
         sqrt_n = SQRT(REAL(n))
@@ -311,7 +311,7 @@ CONTAINS
         CALL arr_reverse(pair_arr)
         CALL arr_append(out_arr, pair_arr)
         RETURN
-    END FUNCTION get_factor_pairs_i32
+    END FUNCTION get_factor_pairs_i128
     
 ! == Iterated Binary Operations ==
 
