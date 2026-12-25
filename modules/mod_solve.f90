@@ -235,15 +235,15 @@ CONTAINS
     SUBROUTINE solve_0008()
     IMPLICIT NONE
     INTEGER, PARAMETER :: I128 = selected_int_kind(32)
-        INTEGER :: i, j
+        INTEGER(KIND=I128) :: i, j
         INTEGER(KIND=I128) :: out
-        CHARACTER(LEN=:), ALLOCATABLE :: in_char
+        CHARACTER(LEN=:), ALLOCATABLE :: str_in, substring
         INTEGER :: digit, max_digit, index, max_len
-        INTEGER(KIND=I128) :: product, max_product
+        INTEGER(KIND=I128) :: prod, max_product
     INTEGER, DIMENSION(8) :: clock
     CALL DATE_AND_TIME(VALUES=clock)
 
-        in_char = "7316717653133062491922511967442657474235534919493496983520312774506326239578318016984801869478851843&
+        str_in = "7316717653133062491922511967442657474235534919493496983520312774506326239578318016984801869478851843&
                   &8586156078911294949545950173795833195285320880551112540698747158523863050715693290963295227443043557&
                   &6689664895044524452316173185640309871112172238311362229893423380308135336276614282806444486645238749&
                   &3035890729629049156044077239071381051585930796086670172427121883998797908792274921901699720888093776&
@@ -254,9 +254,32 @@ CONTAINS
                   &0719840385096245544436298123098787992724428490918884580156166097919133875499200524063689912560717606&
                   &0588611646710940507754100225698315520005593572972571636269561882670428252483600823257530420752963450"
 
-        
+        i = 1
+        max_len = 13
+        max_product = 0
+        DO WHILE (i .LE. LEN(str_in)-max_len)
+            prod = 1_i128
 
-        out = 0_i128
+            ! WRITE(*,'(A13, A3)', ADVANCE="NO") str_in(i:i+max_len-1), " : "
+
+            DO j=i, i+max_len-1
+                substring = str_in(j:j)
+
+                IF (str_in(j:j) .EQ. "0") THEN
+                    i = i+(j-i)+1
+                    CONTINUE
+                END IF
+
+                prod = prod * str_to_i128(substring, prod)
+            END DO
+
+            ! WRITE(*,'(I0)', ADVANCE="YES") prod
+
+            IF (prod .GT. max_product) max_product = prod
+            i = i+1
+        END DO
+
+        out = max_product
         WRITE(*,"(A43)") "|Problem #0008: Largest Product in a Series"
         WRITE(*,"(A4, A11, I0)") "", "Solution = ", out
         CALL print_elapsed(clock)
