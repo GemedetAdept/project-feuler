@@ -238,7 +238,7 @@ CONTAINS
         INTEGER(KIND=I128) :: i, j
         INTEGER(KIND=I128) :: out
         CHARACTER(LEN=:), ALLOCATABLE :: str_in, substring
-        INTEGER :: digit, max_digit, index, max_len
+        INTEGER :: max_len
         INTEGER(KIND=I128) :: prod, max_product
     INTEGER, DIMENSION(8) :: clock
     CALL DATE_AND_TIME(VALUES=clock)
