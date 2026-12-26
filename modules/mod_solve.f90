@@ -365,6 +365,7 @@ CONTAINS
         INTEGER :: arr_x, arr_y
         CHARACTER(LEN=:), ALLOCATABLE :: str
         INTEGER, ALLOCATABLE :: arr(:,:)
+        INTEGER, ALLOCATABLE :: slice(:)
     INTEGER, DIMENSION(8) :: clock
     CALL DATE_AND_TIME(VALUES=clock)
 
@@ -394,7 +395,9 @@ CONTAINS
 
         arr = str_to_arr(str, 20, 20, " ")
 
-        WRITE(*,*) arr
+        ALLOCATE(slice(SIZE(arr,1)))
+        slice(:) = arr(:,1)
+        WRITE(*,*) h_trace(slice, 1, 4)
 
         out = 0
         WRITE(*,'(A41)') '|Problem #0011: Largest Product in a Grid'

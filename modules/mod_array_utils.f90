@@ -1,6 +1,6 @@
 MODULE array_utils
     IMPLICIT NONE
-    PUBLIC :: arr_append, arr_trim_lead, arr_reverse, fill_range, is_in_arr, arr_fill
+    PUBLIC :: arr_append, arr_trim_lead, arr_reverse, fill_range, is_in_arr, arr_fill, h_trace
 
     INTERFACE arr_append
         PROCEDURE arr_append_i, arr_append_i128, arr_append_bool, &
@@ -26,6 +26,10 @@ MODULE array_utils
     INTERFACE arr_fill
         PROCEDURE arr_fill_bool
     END INTERFACE arr_fill
+
+    INTERFACE h_trace
+        PROCEDURE h_trace_i32, h_trace_i128
+    END INTERFACE h_trace
 CONTAINS
 ! == Array Appendment ==
     SUBROUTINE arr_append_i(arr, n)
@@ -206,7 +210,7 @@ CONTAINS
     END FUNCTION is_in_arr_i
 
     FUNCTION is_in_arr_i128(n, arr) RESULT(out_bool)
-    INTEGER, PARAMETER :: I128 = selected_int_kind(32)
+        INTEGER, PARAMETER :: I128 = selected_int_kind(32)
         INTEGER(KIND=I128) :: i
         INTEGER(KIND=I128) :: n
         INTEGER(KIND=I128), ALLOCATABLE :: arr(:)
@@ -224,7 +228,7 @@ CONTAINS
     END FUNCTION is_in_arr_i128
 ! == Misc. Array Utilities ==
     SUBROUTINE arr_reverse_i(arr)
-    IMPLICIT NONE
+        IMPLICIT NONE
         INTEGER :: i, max
         INTEGER, ALLOCATABLE :: arr(:)
         INTEGER, ALLOCATABLE :: tmp(:)
@@ -240,7 +244,7 @@ CONTAINS
     END SUBROUTINE arr_reverse_i
 
     SUBROUTINE arr_reverse_i128(arr)
-    IMPLICIT NONE
+        IMPLICIT NONE
         INTEGER, PARAMETER :: I128 = selected_int_kind(32)
         INTEGER(KIND=I128) :: i, max
         INTEGER(KIND=I128), ALLOCATABLE :: arr(:)
@@ -255,4 +259,42 @@ CONTAINS
 
         arr = tmp
     END SUBROUTINE arr_reverse_i128
+
+! == Array Trace Functions ==
+    FUNCTION h_trace_i32(arr, i, len) RESULT(out)
+    IMPLICIT NONE
+        INTEGER, ALLOCATABLE :: arr(:)
+        INTEGER, ALLOCATABLE :: out(:)
+        INTEGER :: i, len, end, x
+
+        x = SIZE(arr)
+        ALLOCATE(out(len))
+
+        end = i + (len-1)
+        IF (end .GT. x) THEN
+            out = (/len * (-1)/)
+            RETURN
+        END IF
+
+        out(:) = arr(i:end)
+    END FUNCTION h_trace_i32
+
+    FUNCTION h_trace_i128(arr, i, len) RESULT(out)
+    IMPLICIT NONE
+        INTEGER, PARAMETER :: I128 = selected_int_kind(32)
+        INTEGER(KIND=I128), ALLOCATABLE :: arr(:)
+        INTEGER(KIND=I128), ALLOCATABLE :: out(:)
+        INTEGER(KIND=I128) :: i, len, end, x
+
+        x = SIZE(arr)
+        ALLOCATE(out(len))
+
+        end = i + (len-1)
+        IF (end .GT. x) THEN
+            out = (/len * (-1)/)
+            RETURN
+        END IF
+
+        out(:) = arr(i:end)
+    END FUNCTION h_trace_i128
 END MODULE array_utils
