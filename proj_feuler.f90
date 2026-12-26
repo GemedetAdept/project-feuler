@@ -18,7 +18,6 @@ PROGRAM proj_feuler
     INTEGER, DIMENSION(8) :: clock
     CALL DATE_AND_TIME(VALUES=clock)
 
-! NOTE: The I128 prime factors function has been updated for problem #0005, but the other versions need updating too
     WRITE(*,"(/,A32,/)") "== Project Feuler - 0008/1024 =="
     CALL solve_0001()
     CALL solve_0002()

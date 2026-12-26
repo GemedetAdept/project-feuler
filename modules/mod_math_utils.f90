@@ -8,7 +8,7 @@ MODULE math_utils
     END INTERFACE is_prime
 
     INTERFACE get_prime_factors
-        PROCEDURE get_prime_factors_i, get_prime_factors_i128
+        PROCEDURE get_prime_factors_i32, get_prime_factors_i128
     END INTERFACE get_prime_factors
 
     INTERFACE get_nth_prime
@@ -116,43 +116,41 @@ CONTAINS
         RETURN
     END FUNCTION get_nth_prime_i128
 ! == Factors and Divisors ==
-    FUNCTION get_prime_factors_i(n) RESULT(out)
+    FUNCTION get_prime_factors_i32(n) RESULT(out)
         IMPLICIT NONE
         INTEGER :: n
-        INTEGER, ALLOCATABLE :: out(:)
         INTEGER :: k, max, val
+        INTEGER, ALLOCATABLE :: out(:)
 
-        ALLOCATE(out(1))
-        out(1) = 0
+        ALLOCATE(out(0))
 
-        IF (n .LE. 1) RETURN
-        IF (n .EQ. 2 .OR. n .EQ. 4) THEN
-            out(1) = 2
-            RETURN
-        ELSE IF (n .EQ. 3) THEN
-            out(1) = 3
+        IF (is_prime(n)) THEN
+            CALL arr_append(out, n)
             RETURN
         END IF
 
-        k=1
-        max = NINT(REAL(n)/6)
+        IF (MOD(n, 2) .EQ. 0) CALL arr_append(out, 2)
+        IF (MOD(n, 3) .EQ. 0) CALL arr_append(out, 3)
+
+        k = 1
+        max = (n/6)
         DO WHILE (k .LE. max)
+
             val = (6*k)-1
-            IF (is_prime(val)) THEN
-                IF (MOD(n,val) .EQ. 0) CALL arr_append(out, val)
+            IF (is_prime(val) .AND. MOD(n,val) .EQ. 0) THEN
+                IF (.NOT. is_in_arr(val, out)) CALL arr_append(out, val)
             END IF
 
             val = (6*k)+1
-            IF (is_prime(val)) THEN
-                IF (MOD(n,val) .EQ. 0) CALL arr_append(out, val)
+            IF (is_prime(val) .AND. MOD(n,val) .EQ. 0) THEN
+                IF (.NOT. is_in_arr(val, out)) CALL arr_append(out, val)
             END IF
 
             k = k+1
         END DO
 
-        CALL arr_trim_lead(out, 1)
         RETURN 
-    END FUNCTION get_prime_factors_i
+    END FUNCTION get_prime_factors_i32
 
     FUNCTION get_prime_factors_i128(n) RESULT(out)
         IMPLICIT NONE
