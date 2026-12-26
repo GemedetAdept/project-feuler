@@ -1,6 +1,6 @@
 MODULE array_utils
     IMPLICIT NONE
-    PUBLIC :: arr_append, arr_trim_lead, arr_reverse, fill_range, is_in_arr, arr_fill, h_trace
+    PUBLIC :: arr_append, arr_trim_lead, arr_reverse, fill_range, is_in_arr, arr_fill, trace
 
     INTERFACE arr_append
         PROCEDURE arr_append_i, arr_append_i128, arr_append_bool, &
@@ -27,9 +27,9 @@ MODULE array_utils
         PROCEDURE arr_fill_bool
     END INTERFACE arr_fill
 
-    INTERFACE h_trace
-        PROCEDURE h_trace_i32, h_trace_i128
-    END INTERFACE h_trace
+    INTERFACE trace
+        PROCEDURE trace_i32, trace_i128
+    END INTERFACE trace
 CONTAINS
 ! == Array Appendment ==
     SUBROUTINE arr_append_i(arr, n)
@@ -261,7 +261,7 @@ CONTAINS
     END SUBROUTINE arr_reverse_i128
 
 ! == Array Trace Functions ==
-    FUNCTION h_trace_i32(arr, i, len) RESULT(out)
+    FUNCTION trace_i32(arr, i, len) RESULT(out)
     IMPLICIT NONE
         INTEGER, ALLOCATABLE :: arr(:)
         INTEGER, ALLOCATABLE :: out(:)
@@ -277,9 +277,9 @@ CONTAINS
         END IF
 
         out(:) = arr(i:end)
-    END FUNCTION h_trace_i32
+    END FUNCTION trace_i32
 
-    FUNCTION h_trace_i128(arr, i, len) RESULT(out)
+    FUNCTION trace_i128(arr, i, len) RESULT(out)
     IMPLICIT NONE
         INTEGER, PARAMETER :: I128 = selected_int_kind(32)
         INTEGER(KIND=I128), ALLOCATABLE :: arr(:)
@@ -296,5 +296,5 @@ CONTAINS
         END IF
 
         out(:) = arr(i:end)
-    END FUNCTION h_trace_i128
+    END FUNCTION trace_i128
 END MODULE array_utils

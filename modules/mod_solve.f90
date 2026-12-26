@@ -397,7 +397,7 @@ CONTAINS
 
         ALLOCATE(slice(SIZE(arr,1)))
         slice(:) = arr(:,1)
-        WRITE(*,*) h_trace(slice, 1, 4)
+        WRITE(*,*) trace(slice, 1, 4)
 
         out = 0
         WRITE(*,'(A41)') '|Problem #0011: Largest Product in a Grid'
