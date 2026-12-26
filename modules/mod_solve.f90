@@ -317,4 +317,26 @@ CONTAINS
         WRITE(*,"(A4, A11, I0)") "", "Solution = ", out
         CALL print_elapsed(clock)
     END SUBROUTINE solve_0009
+
+! Problem #0010 : Summation of Primes
+    SUBROUTINE solve_0010()
+    IMPLICIT NONE
+        INTEGER, PARAMETER :: I128 = selected_int_kind(32)
+        INTEGER(KIND=I128) :: i
+        INTEGER(KIND=I128) :: prime, max
+        INTEGER(KIND=I128), ALLOCATABLE :: primes(:)
+        INTEGER(KIND=I128) :: out
+    INTEGER, DIMENSION(8) :: clock
+    CALL DATE_AND_TIME(VALUES=clock)
+        max = 2000000
+
+        out = 2
+        DO i=3, max, 2
+            IF (is_prime(i)) out = out + i
+        END DO
+
+        WRITE(*,'(A35)') '|Problem #0010: Summation of Primes'
+        WRITE(*,'(A4, A11, I0)') '', 'Solution = ', out
+        CALL print_elapsed(clock)
+    END SUBROUTINE solve_0010
 END MODULE solve
