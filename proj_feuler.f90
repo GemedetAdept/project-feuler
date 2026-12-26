@@ -21,44 +21,22 @@ PROGRAM proj_feuler
     INTEGER, DIMENSION(8) :: clock
     CALL DATE_AND_TIME(VALUES=clock)
 
-! Note: The check() subroutines are part of the test module which is not included in the repo because it contains problem solutions
-
     WRITE(*,"(/,A32,/)") "== Project Feuler - 0010/1024 =="
     CALL solve_0001(out)
-        CALL check(out, 1)
     CALL solve_0002(out)
-        CALL check(out, 2)
     CALL solve_0003(out)
-        CALL check(out, 3)
     CALL solve_0004(out)
-        CALL check(out, 4)
     CALL solve_0005(out)
-        CALL check(out, 5)
     CALL solve_0006(out)
-        CALL check(out, 6)
     CALL solve_0007(out)
-        CALL check(out, 7)
     CALL solve_0008(out)
-        CALL check(out, 8)
     CALL solve_0009(out)
-        CALL check(out, 9)
     CALL solve_0010(out)
-        CALL check(out, 10)
 
     CALL dev()
 CONTAINS
 SUBROUTINE dev()
 IMPLICIT NONE
-    INTEGER, PARAMETER :: I32 = selected_int_kind(8)
-    INTEGER(KIND=I32) :: i
-    INTEGER(KIND=I32), ALLOCATABLE :: arr(:)
 
-    ALLOCATE(arr(5))
-
-    DO i=1, 5
-        arr(i) = i
-    END DO
-
-    WRITE(*,*) square_sum_i32(arr)
 END SUBROUTINE dev
 END PROGRAM proj_feuler

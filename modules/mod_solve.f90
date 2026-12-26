@@ -1,4 +1,5 @@
 MODULE solve
+    USE test
     USE math_utils
     USE string_utils
     USE array_utils
@@ -27,6 +28,7 @@ CONTAINS
 
         WRITE(*,"(A35)") "|Problem #0001: Multiples of 3 or 5"
         WRITE(*,"(A4, A11, I0)") "", "Solution = ", out
+        CALL check(out, 1)
         CALL print_elapsed(clock)
     END SUBROUTINE solve_0001
 
@@ -58,6 +60,7 @@ CONTAINS
 
         WRITE(*,"(A38)") "|Problem #0002: Even Fibonacci Numbers"
         WRITE(*,"(A4, A11, I0)") "", "Solution = ", out
+        CALL check(out, 2)
         CALL print_elapsed(clock)
     END SUBROUTINE solve_0002
 
@@ -84,6 +87,7 @@ CONTAINS
 
         WRITE(*,"(A36)") "|Problem #0003: Largest Prime Factor"
         WRITE(*,"(A4, A11, I0)") "", "Solution = ", out
+        CALL check(out, 3)
         CALL print_elapsed(clock)
     END SUBROUTINE solve_0003
 
@@ -128,6 +132,7 @@ CONTAINS
         
         WRITE(*,"(A42)") "|Problem #0004: Largest Palindrome Product"
         WRITE(*,"(A4, A11, I0)") "", "Solution = ", out
+        CALL check(out, 4)
         CALL print_elapsed(clock)
     END SUBROUTINE solve_0004
 
@@ -188,6 +193,7 @@ CONTAINS
 
         WRITE(*,"(A33)") "|Problem #0005: Smallest Multiple"
         WRITE(*,"(A4, A11, I0)") "", "Solution = ", out
+        CALL check(out, 5)
         CALL print_elapsed(clock)
     END SUBROUTINE solve_0005
 
@@ -219,6 +225,7 @@ CONTAINS
 
         WRITE(*,"(A38)") "|Problem #0006: Sum Square Differences"
         WRITE(*,"(A4, A11, I0)") "", "Solution = ", out
+        CALL check(out, 6)
         CALL print_elapsed(clock)
     END SUBROUTINE solve_0006
 
@@ -234,6 +241,7 @@ CONTAINS
 
         WRITE(*,"(A29)") "|Problem #0007: 10001st Prime"
         WRITE(*,"(A4, A11, I0)") "", "Solution = ", out
+        CALL check(out, 7)
         CALL print_elapsed(clock)
     END SUBROUTINE solve_0007
 
@@ -288,12 +296,13 @@ CONTAINS
         out = max_product
         WRITE(*,"(A43)") "|Problem #0008: Largest Product in a Series"
         WRITE(*,"(A4, A11, I0)") "", "Solution = ", out
+        CALL check(out, 8)
         CALL print_elapsed(clock)
     END SUBROUTINE solve_0008
 
 ! Problem #0009 : Special Pythagorean Triplet
-!   Note: I'm allowing myself to look for, use, and study common formulae. I think the line I want to draw is to not look for entire
-!         algorithms. In this case, it draws from Euclid's formula for Pythagorean triplets.
+    ! Note: I'm allowing myself to look for, use, and study common formulae. I think the line I want to draw is to not look for
+    !       entire algorithms. In this case, it draws from Euclid's formula for Pythagorean triplets.
     SUBROUTINE solve_0009(out)
     IMPLICIT NONE
     INTEGER, PARAMETER :: I128 = selected_int_kind(32)
@@ -322,6 +331,7 @@ CONTAINS
 
         WRITE(*,"(A43)") "|Problem #0009: Special Pythagorean Triplet"
         WRITE(*,"(A4, A11, I0)") "", "Solution = ", out
+        CALL check(out, 9)
         CALL print_elapsed(clock)
     END SUBROUTINE solve_0009
 
@@ -343,6 +353,7 @@ CONTAINS
 
         WRITE(*,'(A35)') '|Problem #0010: Summation of Primes'
         WRITE(*,'(A4, A11, I0)') '', 'Solution = ', out
+        CALL check(out, 10)
         CALL print_elapsed(clock)
     END SUBROUTINE solve_0010
 END MODULE solve
