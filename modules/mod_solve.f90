@@ -323,8 +323,7 @@ CONTAINS
     IMPLICIT NONE
         INTEGER, PARAMETER :: I128 = selected_int_kind(32)
         INTEGER(KIND=I128) :: i
-        INTEGER(KIND=I128) :: prime, max
-        INTEGER(KIND=I128), ALLOCATABLE :: primes(:)
+        INTEGER(KIND=I128) :: max
         INTEGER(KIND=I128) :: out
     INTEGER, DIMENSION(8) :: clock
     CALL DATE_AND_TIME(VALUES=clock)
