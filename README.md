@@ -14,7 +14,7 @@ Fortran 90 programs to solve Project Euler problems
 | 0006 | Sum Square Difference | 00.000 s | 2026-12-23 |
 | 0007 | 10001st Prime | 00.005 s | 2026-12-24 |
 | 0008 | Largest Product in a Series | 00.005 s | 2026-12-25 |
-| 0009 | Special Pythagorean Triplet | / | / |
+| 0009 | Special Pythagorean Triplet | 00.000 s | 2026-12-25 |
 | 0010 | Summation of Primes | / | / |
 | 0011 | Largest Product in a Grid | / | / |
 | 0012 | Highly Divisible Triangular Number | / | / |

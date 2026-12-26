@@ -284,4 +284,37 @@ CONTAINS
         WRITE(*,"(A4, A11, I0)") "", "Solution = ", out
         CALL print_elapsed(clock)
     END SUBROUTINE solve_0008
+
+! Problem #0009 : Special Pythagorean Triplet
+!   Note: I'm allowing myself to look for, use, and study common formulae. I think the line I want to draw is to not look for entire
+!         algorithms. In this case, it draws from Euclid's formula for Pythagorean triplets.
+    SUBROUTINE solve_0009()
+    IMPLICIT NONE
+        INTEGER :: i
+        INTEGER :: out
+        REAL :: a, b, c, x, x_lim
+    INTEGER, DIMENSION(8) :: clock
+    CALL DATE_AND_TIME(VALUES=clock)
+
+        x = 1000.0
+        x_lim = x/3.0
+
+        a = 0.0
+        DO i=1, INT(x_lim)-1
+            a = a + 1.0
+            b = ((x * (a - (x/2))) / (a - x)) ! I got this one via WolframAlpha after inputting what I had mostly simplified by hand
+            c = SQRT((a**2) + (b**2))
+
+            IF (INT(a) .LT. INT(b) .AND. INT(b) .LT. INT(C)) THEN
+                IF ((INT(a)+INT(b)+INT(C)) .EQ. INT(x)) THEN
+                    out = INT(a)*INT(b)*INT(c)
+                    EXIT
+                END IF
+            END IF
+        END DO
+
+        WRITE(*,"(A43)") "|Problem #0009: Special Pythagorean Triplet"
+        WRITE(*,"(A4, A11, I0)") "", "Solution = ", out
+        CALL print_elapsed(clock)
+    END SUBROUTINE solve_0009
 END MODULE solve
