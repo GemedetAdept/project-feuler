@@ -2,6 +2,8 @@
 
 Fortran 90 programs to solve Project Euler problems
 
+Note: the `test` module is intentionally excluded from tracking because it stores problem solutions for the purpose of checking if changes in the code has affected the results.
+
 ## Problems List
 
 | # | Title | Runtime | Complete Date |

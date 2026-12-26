@@ -8,40 +8,43 @@ MODULE solve
 CONTAINS
 ! Problem #0001 : Multiples of 3 or 5
     ! |> Find the sum of all the multiples of 3 or 5 below 1000
-    SUBROUTINE solve_0001()
+    SUBROUTINE solve_0001(out)
     IMPLICIT NONE
+    INTEGER, PARAMETER :: I128 = selected_int_kind(32)
         INTEGER :: i
         INTEGER :: max = 1000
-        INTEGER :: sum = 0
-
+        INTEGER(KIND=I128) :: out
     INTEGER, DIMENSION(8) :: clock
     CALL DATE_AND_TIME(VALUES=clock)
 
+        out = 0
+
         DO i=1, max-1
             IF (MOD(i,3) .EQ. 0 .OR. MOD(i,5) .EQ. 0) THEN
-                sum = sum + i
+                out = out + i
             END IF
         END DO
 
         WRITE(*,"(A35)") "|Problem #0001: Multiples of 3 or 5"
-        WRITE(*,"(A4, A11, I0)") "", "Solution = ", sum
+        WRITE(*,"(A4, A11, I0)") "", "Solution = ", out
         CALL print_elapsed(clock)
     END SUBROUTINE solve_0001
 
 ! Problem #0002 : Even Fibonacci Numbers
     ! |> By considering the terms in the Fibonacci sequence whose values do not exceed four million, find the sum of the even-valued terms.
 
-    SUBROUTINE solve_0002()
+    SUBROUTINE solve_0002(out)
     IMPLICIT NONE
+        INTEGER, PARAMETER :: I128 = selected_int_kind(32)
         INTEGER :: n
         INTEGER :: a=0, a1=1, a2=1
-        INTEGER :: sum=0
-
+        INTEGER(KIND=I128) :: out
     INTEGER, DIMENSION(8) :: clock
     CALL DATE_AND_TIME(VALUES=clock)
 
         ! Code for generating Fibonacci sequence from here: 
         ! https://www.mycompiler.io/view/C0m6cdd9JbY
+        out = 0
         n = 4000000
         DO WHILE (a .LE. n)
             a1=a2
@@ -49,28 +52,28 @@ CONTAINS
             a=a1+a2
 
             IF (MOD(a,2) .EQ. 0) THEN
-                sum = sum + a
+                out = out + a
             END IF
         END DO
 
         WRITE(*,"(A38)") "|Problem #0002: Even Fibonacci Numbers"
-        WRITE(*,"(A4, A11, I0)") "", "Solution = ", sum
+        WRITE(*,"(A4, A11, I0)") "", "Solution = ", out
         CALL print_elapsed(clock)
     END SUBROUTINE solve_0002
 
 ! Problem #0003 : Largest Prime Factor
     ! |> What is the largest prime factor of the number 600851475143
     ! Notes: I'm glad to have the prime functions now, but man was I overcomplicating this one by trying to check for primes first
-    SUBROUTINE solve_0003()
+    SUBROUTINE solve_0003(out)
     IMPLICIT NONE
     INTEGER, PARAMETER :: I128 = selected_int_kind(32)
         INTEGER(KIND=I128) :: i = 1_i128
         INTEGER(KIND=I128) :: n = 600851475143_i128
-        INTEGER(KIND=I128) :: out = 0_i128
-    
+        INTEGER(KIND=I128) :: out
     INTEGER, DIMENSION(8) :: clock
     CALL DATE_AND_TIME(VALUES=clock)
         
+        out = 0_i128
         DO WHILE (i*i .LE. n)
             IF (MOD(n, i) .EQ. 0 .AND. is_prime(i)) THEN
                 IF (i > out) out = i
@@ -87,13 +90,14 @@ CONTAINS
 ! Problem #0004 : Largest Palindrome Product
     ! |> Find the largest palindrome made from the product of two 3-digit numbers
     !    Generalized to find the largest palindromic product of n1- and n2- digit numbers
-    SUBROUTINE solve_0004()
+    SUBROUTINE solve_0004(out)
     IMPLICIT NONE
+    INTEGER, PARAMETER :: I128 = selected_int_kind(32)
         INTEGER :: i, j, n1, n2
         INTEGER :: digits_n1, min_n1, max_n1
         INTEGER :: digits_n2, min_n2, max_n2
         INTEGER, ALLOCATABLE :: products(:)
-        INTEGER :: out
+        INTEGER(KIND=I128) :: out
 
     INTEGER, DIMENSION(8) :: clock
     CALL DATE_AND_TIME(VALUES=clock)
@@ -132,7 +136,7 @@ CONTAINS
     ! Note: for anyone who somehow decides to look through this, the reason there's so many reworks and long gaps between commits
     !       is that I'm working through these on paper as edification and trying to work the problem before resorting to looking
     !       for established algorithms and theories
-    SUBROUTINE solve_0005()
+    SUBROUTINE solve_0005(out)
     IMPLICIT NONE
     INTEGER, PARAMETER :: I128 = selected_int_kind(32)
         INTEGER(KIND=I128) :: i
@@ -188,11 +192,12 @@ CONTAINS
     END SUBROUTINE solve_0005
 
 ! Problem #0006 : Sum Square Difference
-    SUBROUTINE solve_0006()
+    SUBROUTINE solve_0006(out)
     IMPLICIT NONE
+    INTEGER, PARAMETER :: I128 = selected_int_kind(32)
         INTEGER :: i
         INTEGER :: min, max, sum1, sum2
-        INTEGER :: out
+        INTEGER(KIND=I128) :: out
     INTEGER, DIMENSION(8) :: clock
     CALL DATE_AND_TIME(VALUES=clock)
 
@@ -218,9 +223,10 @@ CONTAINS
     END SUBROUTINE solve_0006
 
 ! Problem #0007 : 10001st Prime
-    SUBROUTINE solve_0007()
+    SUBROUTINE solve_0007(out)
     IMPLICIT NONE
-        INTEGER :: out
+    INTEGER, PARAMETER :: I128 = selected_int_kind(32)
+        INTEGER(KIND=I128) :: out
     INTEGER, DIMENSION(8) :: clock
     CALL DATE_AND_TIME(VALUES=clock)
         
@@ -232,7 +238,7 @@ CONTAINS
     END SUBROUTINE solve_0007
 
 ! Problem #0008 : Largest Product in a Series
-    SUBROUTINE solve_0008()
+    SUBROUTINE solve_0008(out)
     IMPLICIT NONE
     INTEGER, PARAMETER :: I128 = selected_int_kind(32)
         INTEGER(KIND=I128) :: i, j
@@ -288,10 +294,11 @@ CONTAINS
 ! Problem #0009 : Special Pythagorean Triplet
 !   Note: I'm allowing myself to look for, use, and study common formulae. I think the line I want to draw is to not look for entire
 !         algorithms. In this case, it draws from Euclid's formula for Pythagorean triplets.
-    SUBROUTINE solve_0009()
+    SUBROUTINE solve_0009(out)
     IMPLICIT NONE
+    INTEGER, PARAMETER :: I128 = selected_int_kind(32)
         INTEGER :: i
-        INTEGER :: out
+        INTEGER(KIND=I128) :: out
         REAL :: a, b, c, x, x_lim
     INTEGER, DIMENSION(8) :: clock
     CALL DATE_AND_TIME(VALUES=clock)
@@ -319,7 +326,7 @@ CONTAINS
     END SUBROUTINE solve_0009
 
 ! Problem #0010 : Summation of Primes
-    SUBROUTINE solve_0010()
+    SUBROUTINE solve_0010(out)
     IMPLICIT NONE
         INTEGER, PARAMETER :: I128 = selected_int_kind(32)
         INTEGER(KIND=I128) :: i
