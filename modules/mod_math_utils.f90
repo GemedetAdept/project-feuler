@@ -1,7 +1,8 @@
 MODULE math_utils
     USE array_utils
     IMPLICIT NONE
-    PUBLIC :: is_prime, get_prime_factors, get_nth_prime, get_nth_digit, check_has_factors, get_factors, get_factor_pairs
+    PUBLIC :: is_prime, get_prime_factors, get_nth_prime, get_nth_digit, check_has_factors, get_factors, get_factor_pairs, &
+                square, square_sum
 
     INTERFACE is_prime
         PROCEDURE is_prime_i, is_prime_i128
@@ -30,6 +31,14 @@ MODULE math_utils
     INTERFACE get_factor_pairs
         PROCEDURE get_factor_pairs_i, get_factor_pairs_i128
     END INTERFACE get_factor_pairs
+
+    INTERFACE square
+        PROCEDURE square_i32, square_i128
+    END INTERFACE square
+
+    INTERFACE square_sum
+        PROCEDURE square_sum_i32, square_sum_i128
+    END INTERFACE square_sum
 CONTAINS
 ! == Primes ==
     FUNCTION is_prime_i(n) RESULT(out)
@@ -312,7 +321,42 @@ CONTAINS
     END FUNCTION get_factor_pairs_i128
     
 ! == Iterated Binary Operations ==
+    ELEMENTAL FUNCTION square_i32(n) RESULT(out)
+        IMPLICIT NONE
+        INTEGER, INTENT(IN) :: n
+        INTEGER :: out
 
+        out = n**2
+    END FUNCTION square_i32
+
+    ELEMENTAL FUNCTION square_i128(n) RESULT(out)
+        IMPLICIT NONE
+        INTEGER, PARAMETER :: I128 = selected_int_kind(32)
+        INTEGER(KIND=I128), INTENT(IN) :: n
+        INTEGER(KIND=I128) :: out
+
+        out = n**2
+        RETURN
+    END FUNCTION square_i128
+
+    FUNCTION square_sum_i32(arr_i32) RESULT(out)
+        IMPLICIT NONE
+        INTEGER, ALLOCATABLE :: arr_i32(:)
+        INTEGER :: out
+
+        out = SUM(square_i32(arr_i32))
+        RETURN
+    END FUNCTION square_sum_i32
+
+    FUNCTION square_sum_i128(arr_i128) RESULT(out)
+        IMPLICIT NONE
+        INTEGER, PARAMETER :: I128 = selected_int_kind(32)
+        INTEGER(KIND=I128), ALLOCATABLE :: arr_i128(:)
+        INTEGER(KIND=I128) :: out
+
+        out = SUM(square_i128(arr_i128))
+        RETURN
+    END FUNCTION square_sum_i128
 ! == General / Misc. ==
     FUNCTION get_nth_digit_i(x, n) RESULT(out)
         IMPLICIT NONE

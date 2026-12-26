@@ -49,13 +49,16 @@ PROGRAM proj_feuler
 CONTAINS
 SUBROUTINE dev()
 IMPLICIT NONE
-    ! INTEGER, PARAMETER :: I32 = selected_int_kind(8)
-    ! INTEGER, PARAMETER :: I128 = selected_int_kind(32)
+    INTEGER, PARAMETER :: I32 = selected_int_kind(8)
+    INTEGER(KIND=I32) :: i
+    INTEGER(KIND=I32), ALLOCATABLE :: arr(:)
 
-    ! Prints out current datetime, non-ISO 8601
-    ! WRITE(*,*) FDATE()
+    ALLOCATE(arr(5))
 
-    ! INTEGER(KIND=I32) :: out_i
-    ! INTEGER(KIND=I128) :: out_i128
+    DO i=1, 5
+        arr(i) = i
+    END DO
+
+    WRITE(*,*) square_sum_i32(arr)
 END SUBROUTINE dev
 END PROGRAM proj_feuler
