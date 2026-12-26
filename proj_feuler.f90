@@ -32,6 +32,7 @@ PROGRAM proj_feuler
     CALL solve_0008(out)
     CALL solve_0009(out)
     CALL solve_0010(out)
+    CALL solve_0011()
 
     CALL dev()
 CONTAINS

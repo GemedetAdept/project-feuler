@@ -20,6 +20,9 @@ MODULE string_utils
         PROCEDURE is_palindromic_i
     END INTERFACE is_palindromic
 
+    INTERFACE str_to_arr
+        PROCEDURE str_to_str_arr, str_to_2d_i32
+    END INTERFACE str_to_arr
 CONTAINS
     FUNCTION int_len_i(n_i) RESULT(out)
         IMPLICIT NONE
@@ -56,7 +59,7 @@ CONTAINS
         RETURN
     END FUNCTION arr_to_str
 
-    FUNCTION str_to_arr(str) RESULT(out)
+    FUNCTION str_to_str_arr(str) RESULT(out)
         IMPLICIT NONE
         CHARACTER(LEN=:), ALLOCATABLE :: str
         CHARACTER(LEN=1), ALLOCATABLE :: out(:)
@@ -70,7 +73,7 @@ CONTAINS
         END DO
 
         RETURN
-    END FUNCTION str_to_arr
+    END FUNCTION str_to_str_arr
 
     FUNCTION str_to_i32(str, kind_i32) RESULT(out)
         IMPLICIT NONE
@@ -160,4 +163,36 @@ CONTAINS
 
         RETURN
     END FUNCTION is_palindromic_i
+
+    FUNCTION str_to_2d_i32(str, x, y, delim) RESULT(out)
+    IMPLICIT NONE
+        INTEGER :: i
+        INTEGER :: x, y
+        CHARACTER(LEN=:), ALLOCATABLE :: str
+        CHARACTER(LEN=:), ALLOCATABLE :: buffer
+        CHARACTER(LEN=1) :: delim, char
+        INTEGER, ALLOCATABLE :: str_i(:), out(:,:)
+
+        buffer = ""
+        DO i=1, LEN(str)+1
+            char = str(i:i)
+
+            IF (char .EQ. delim) THEN
+                CALL arr_append(str_i, str_to_int(buffer, i))
+                buffer = ""
+
+                CYCLE
+            END IF
+
+            buffer = buffer//char
+        END DO
+        
+        IF (str(:1) .NE. delim) THEN
+            CALL arr_append(str_i, str_to_int(buffer, i))
+        END IF
+
+        ALLOCATE(out(x,y))
+        out = RESHAPE(str_i, SHAPE(out))
+        RETURN
+    END FUNCTION str_to_2d_i32
 END MODULE string_utils
